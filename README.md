@@ -31,8 +31,10 @@ A lightweight notepad for your desktop. Open, write and save your notes, fast an
 
 - [Tauri](https://tauri.app/) — lightweight desktop app framework
 - [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) — user interface
+- [Tailwind CSS](https://tailwindcss.com/) — styling
 - [Vite](https://vite.dev/) — build tool and dev server
 - [Rust](https://www.rust-lang.org/) — native backend
+- [Lucide](https://lucide.dev/) — icons
 
 ---
 
