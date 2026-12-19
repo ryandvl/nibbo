@@ -3,6 +3,9 @@ import ReactDOM from "react-dom/client";
 
 import { App } from "./app";
 
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+
 import "./index.css"
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

@@ -4,3 +4,19 @@ html, body, #root {
   height: 100%;
   margin: 0;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --color-ink-50:  #f1ecfe;
+  --color-ink-400: #a78bfa;
+  --color-ink-600: #7c3aed;
+  --color-night-950: #0f0d15;
+  --color-night-900: #16131f;
+  --color-night-800: #221d30;
+
+  --color-heading: var(--color-zinc-50);
+}

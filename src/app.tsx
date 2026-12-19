@@ -1,8 +1,24 @@
+import { type ReactNode, useState } from "react";
+
+import { EditorScreen, WelcomeScreen } from "./screens";
+import { TitleBar } from "./components";
+
+type TScreen = "welcome" | "editor"
+
 export function App() {
+  const [screen, setScreen] = useState<TScreen>("welcome")
+
+  const screens: Record<TScreen, ReactNode> = {
+    welcome: <WelcomeScreen onFinish={() => { setScreen("editor") }} />,
+    editor: <EditorScreen />
+  }
+
   return (
-    <main className="flex h-full items-center justify-center bg-zinc-950">
-      <h1 className="text-4xl font-bold text-zinc-50">Nibbo</h1>
-    </main>
-  );
+    <div className="flex flex-col h-full">
+      <TitleBar />
+
+      <div className="min-h-0 flex-1">{screens[screen]}</div>
+    </div>
+  )
 }
 
