@@ -16,8 +16,8 @@ export function WindowButton({ label, onClick, icon: Icon, danger }: IWindowButt
       aria-label={label}
       onClick={onClick}
       className={twMerge(
-        "grid place-items-center h-full w-13 text-zinc-50 transition-colors duration-200",
-        danger ? "hover:bg-red-500 text-zinc-200" : "hover:bg-white/10"
+        "grid place-items-center h-full w-13 text-heading transition-colors duration-200",
+        danger ? "hover:bg-red-500 text-white" : "hover:bg-heading/10"
       )}
     >
       <Icon size={16} aria-hidden="true" />

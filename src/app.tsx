@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useCallback, useState } from "react";
 
 import { EditorScreen, WelcomeScreen } from "./screens";
 import { TitleBar } from "./components";
@@ -8,8 +8,10 @@ type TScreen = "welcome" | "editor"
 export function App() {
   const [screen, setScreen] = useState<TScreen>("welcome")
 
+  const goToEditor = useCallback(() => setScreen("editor"), []);
+
   const screens: Record<TScreen, ReactNode> = {
-    welcome: <WelcomeScreen onFinish={() => { setScreen("editor") }} />,
+    welcome: <WelcomeScreen onFinish={goToEditor} />,
     editor: <EditorScreen />
   }
 
