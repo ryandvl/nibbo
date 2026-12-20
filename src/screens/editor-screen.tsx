@@ -1,7 +1,13 @@
+import { Sidebar } from "../components/editor/sidebar";
+
 export function EditorScreen() {
   return (
-    <main className="relative flex h-full flex-col justify-center items-center text-center bg-night-950">
-      <h1 className="text-4xl font-bold text-zinc-50">Editor</h1>
-    </main>
+    <div className="flex min-h-0 h-full flex-1">
+      <Sidebar />
+
+      <main className="min-w-0 flex-1 bg-night-950">
+        {/* TextEditor */}
+      </main>
+    </div>
   )
 }
