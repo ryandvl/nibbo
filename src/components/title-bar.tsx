@@ -2,19 +2,16 @@ import { type ReactNode } from "react";
 import { WindowControls } from "./window/window-controls";
 
 interface ITitleBarProps {
-  children?: ReactNode
+  children?: ReactNode;
 }
 
 export function TitleBar({ children }: ITitleBarProps) {
   return (
     <header
       data-tauri-drag-region
-      className="flex h-16 items-center bg-night-900 pl-6 border-b border-white/5 select-none"
+      className="flex h-16 items-center border-b border-white/5 bg-night-900 pl-6 select-none"
     >
-      <span
-        data-tauri-drag-region
-        className="font-extrabold text-xl text-heading"
-      >
+      <span data-tauri-drag-region className="text-xl font-extrabold text-heading">
         Nibbo
       </span>
 
@@ -23,7 +20,6 @@ export function TitleBar({ children }: ITitleBarProps) {
       <div data-tauri-drag-region className="h-full flex-1" />
 
       <WindowControls />
-
     </header>
-  )
+  );
 }

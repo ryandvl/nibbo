@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { PanelLeftCloseIcon, PanelLeftOpenIcon } from "lucide-react";
@@ -9,15 +9,18 @@ export function Sidebar() {
   const ToggleIcon = isCollapsed ? PanelLeftOpenIcon : PanelLeftCloseIcon;
 
   return (
-    <aside className={twMerge(
-      "flex flex-col border-r border-white/5 py-4 bg-night-950 transition-[width] duration-200 shrink-0 overflow-hidden",
-      isCollapsed ? "w-12" : "w-60"
-    )}>
+    <aside
+      className={twMerge(
+        "flex shrink-0 flex-col overflow-hidden border-r border-white/5 bg-night-950 py-4 transition-[width] duration-200",
+        isCollapsed ? "w-12" : "w-60",
+      )}
+    >
       <div
         className={twMerge(
           "flex items-center text-zinc-400",
-          isCollapsed ? "justify-center" : "justify-between px-5"
-        )}>
+          isCollapsed ? "justify-center" : "justify-between px-5",
+        )}
+      >
         {!isCollapsed && <span className="font-semibold uppercase">Files</span>}
 
         <button
@@ -27,8 +30,8 @@ export function Sidebar() {
           aria-expanded={!isCollapsed}
           aria-controls="file-list"
           className={twMerge(
-            "grid place-items-center size-8 rounded-lg hover:bg-white/10",
-            !isCollapsed && "-mr-1.5"
+            "grid size-8 place-items-center rounded-lg hover:bg-white/10",
+            !isCollapsed && "-mr-1.5",
           )}
         >
           <ToggleIcon size={22} aria-hidden="true" />
@@ -37,5 +40,5 @@ export function Sidebar() {
 
       <FileList isCollapsed={isCollapsed} />
     </aside>
-  )
+  );
 }

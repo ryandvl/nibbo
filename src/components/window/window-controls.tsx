@@ -1,9 +1,9 @@
-import { getCurrentWindow } from "@tauri-apps/api/window"
+import { getCurrentWindow } from "@tauri-apps/api/window";
 
-import { WindowButton } from "./window-button"
-import { MinusIcon, SquareIcon, XIcon } from "lucide-react"
+import { WindowButton } from "./window-button";
+import { MinusIcon, SquareIcon, XIcon } from "lucide-react";
 
-const appWindow = getCurrentWindow()
+const appWindow = getCurrentWindow();
 
 export function WindowControls() {
   return (
@@ -12,6 +12,5 @@ export function WindowControls() {
       <WindowButton label="Maximize" icon={SquareIcon} onClick={() => appWindow.toggleMaximize()} />
       <WindowButton label="Close" icon={XIcon} onClick={() => appWindow.close()} danger />
     </div>
-  )
+  );
 }
-
