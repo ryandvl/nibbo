@@ -13,8 +13,11 @@
     "windows": [
       {
         "title": "Nibbo",
-        "width": 800,
-        "height": 600,
+        "width": 1200,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 400,
+        "center": true,
         "decorations": false
       }
     ],
@@ -25,12 +28,24 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "category": "Productivity",
+    "shortDescription": "A lightweight notepad",
+    "longDescription": "A lightweight notepad built with Tauri + React, with Markdown and Vim support.",
+    "publisher": "Ryan Silva",
+    "copyright": "© 2026 Ryan Silva",
+    "homepage": "https://github.com/ryandvl/nibbo",
+    "license": "MIT",
+    "licenseFile": "../LICENSE",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      { "ext": ["txt"], "name": "Text file", "mimeType": "text/plain" },
+      { "ext": ["md", "markdown"], "name": "Markdown file", "mimeType": "text/markdown" }
     ]
   }
 }
