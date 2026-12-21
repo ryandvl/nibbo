@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useState } from "react";
 
 import { EditorScreen, WelcomeScreen } from "./screens";
 import { TitleBar, Toolbar } from "./components";
+import { FilesProvider } from "./contexts/files-context";
 
 type TScreen = "welcome" | "editor";
 
@@ -16,10 +17,12 @@ export function App() {
   };
 
   return (
-    <div className="flex h-full flex-col">
-      <TitleBar>{screen === "editor" && <Toolbar />}</TitleBar>
+    <FilesProvider>
+      <div className="flex h-full flex-col">
+        <TitleBar>{screen === "editor" && <Toolbar />}</TitleBar>
 
-      <div className="min-h-0 flex-1">{screens[screen]}</div>
-    </div>
+        <div className="min-h-0 flex-1">{screens[screen]}</div>
+      </div>
+    </FilesProvider>
   );
 }
