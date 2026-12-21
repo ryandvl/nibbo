@@ -1,7 +1,7 @@
 import { type ReactNode, createContext, useContext, useState } from "react";
 
-import { open } from "@tauri-apps/plugin-dialog";
-import { readTextFile } from "@tauri-apps/plugin-fs";
+import { open, save } from "@tauri-apps/plugin-dialog";
+import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
 export interface IOpenFile {
   id: string;
@@ -17,10 +17,18 @@ interface IFilesContext {
   selectFile: (id: string) => void;
   newFile: () => void;
   openFile: () => Promise<void>;
+  saveFile: () => Promise<void>;
+  saveAs: () => Promise<void>;
   updateContent: (content: string) => void;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
+
+const filters = [{ name: "Text", extensions: ["txt", "md", "markdown"] }];
+
+function getFilename(path: string) {
+  return path.split(/[\\/]/).pop() ?? path;
+}
 
 export function FilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<IOpenFile[]>([]);
@@ -42,9 +50,8 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   async function openFile() {
     const path = await open({
       multiple: false,
-      filters: [{ name: "Text", extensions: ["txt", "md", "markdown"] }],
+      filters,
     });
-
     if (!path) return;
 
     const existing = files.find((file) => file.path === path);
@@ -52,11 +59,45 @@ export function FilesProvider({ children }: { children: ReactNode }) {
 
     const content = await readTextFile(path);
     const id = crypto.randomUUID();
-    const name = path.split(/[\\/]/).pop() ?? path;
+    const name = getFilename(path);
 
     setFiles((oldFiles) => [...oldFiles, { id, path, name, content, savedContent: content }]);
 
     setActiveId(id);
+  }
+
+  async function writeFile(file: IOpenFile, path: string) {
+    await writeTextFile(path, file.content);
+
+    setFiles((oldFiles) =>
+      oldFiles.map((oldFile) =>
+        oldFile.id === file.id
+          ? { ...oldFile, path, name: getFilename(path), savedContent: file.content }
+          : oldFile,
+      ),
+    );
+  }
+
+  async function saveFile() {
+    if (!activeFile) return;
+
+    const { path } = activeFile;
+    if (!path) return saveAs();
+
+    await writeFile(activeFile, path);
+  }
+
+  async function saveAs() {
+    if (!activeFile) return;
+
+    const path = await save({
+      title: "Save as",
+      defaultPath: activeFile.name,
+      filters,
+    });
+    if (!path) return;
+
+    await writeFile(activeFile, path);
   }
 
   function updateContent(content: string) {
@@ -67,7 +108,16 @@ export function FilesProvider({ children }: { children: ReactNode }) {
 
   return (
     <FilesContext
-      value={{ files, activeFile, selectFile: setActiveId, newFile, openFile, updateContent }}
+      value={{
+        files,
+        activeFile,
+        selectFile: setActiveId,
+        newFile,
+        openFile,
+        saveFile,
+        saveAs,
+        updateContent,
+      }}
     >
       {children}
     </FilesContext>

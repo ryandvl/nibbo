@@ -6,7 +6,7 @@ import { Separator } from "../separator";
 import { useFiles } from "../../contexts/files-context";
 
 export function Toolbar() {
-  const { openFile } = useFiles();
+  const { openFile, saveAs, saveFile } = useFiles();
 
   return (
     <>
@@ -18,8 +18,8 @@ export function Toolbar() {
         className="flex items-center justify-center gap-2"
       >
         <ToolbarButton label="Open" icon={FolderOpenIcon} onClick={openFile} />
-        <ToolbarButton label="Save" icon={SaveIcon} onClick={() => {}} />
-        <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={() => {}} />
+        <ToolbarButton label="Save" icon={SaveIcon} onClick={saveFile} />
+        <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={saveAs} />
       </div>
     </>
   );
