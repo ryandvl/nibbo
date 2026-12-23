@@ -94,6 +94,11 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     });
     if (!path) return;
 
+    const duplicate = files.find((file) => file.path === path && file.id !== activeFile.id);
+    if (duplicate) {
+      setFiles((oldFiles) => oldFiles.filter((file) => file.id !== duplicate.id));
+    }
+
     await writeFile(activeFile, path);
   }
 
