@@ -1,7 +1,8 @@
-import { type ReactNode, createContext, useContext, useState } from "react";
+import { type ReactNode, createContext, useContext, useEffect, useState } from "react";
 
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
+import { getFilename, getKeyCombo } from "../lib";
 
 export interface IOpenFile {
   id: string;
@@ -25,10 +26,6 @@ interface IFilesContext {
 const FilesContext = createContext<IFilesContext | null>(null);
 
 const filters = [{ name: "Text", extensions: ["txt", "md", "markdown"] }];
-
-function getFilename(path: string) {
-  return path.split(/[\\/]/).pop() ?? path;
-}
 
 export function FilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<IOpenFile[]>([]);
@@ -105,6 +102,27 @@ export function FilesProvider({ children }: { children: ReactNode }) {
       oldFiles.map((file) => (file.id === activeId ? { ...file, content } : file)),
     );
   }
+
+  const shortcuts = new Map([
+    ["ctrl+shift+s", saveAs],
+    ["ctrl+s", saveFile],
+    ["ctrl+o", openFile],
+    ["ctrl+n", newFile],
+  ]);
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      const action = shortcuts.get(getKeyCombo(event));
+      if (!action) return;
+
+      event.preventDefault();
+
+      action();
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
 
   return (
     <FilesContext
