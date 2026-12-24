@@ -1,7 +1,9 @@
-import { type ReactNode, createContext, useContext, useEffect, useState } from "react";
+import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
 
-import { open, save } from "@tauri-apps/plugin-dialog";
+import { ask, open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
+import { getCurrentWindow } from "@tauri-apps/api/window";
+
 import { getFilename, getKeyCombo } from "../lib";
 
 export interface IOpenFile {
@@ -32,6 +34,35 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const activeFile = files.find((file) => file.id === activeId);
+
+  const hasUnsavedRef = useRef(false);
+
+  useEffect(() => {
+    hasUnsavedRef.current = files.some((file) => file.content !== file.savedContent);
+  }, [files]);
+
+  useEffect(() => {
+    const appWindow = getCurrentWindow();
+
+    const unlisten = appWindow.onCloseRequested(async (event) => {
+      if (!hasUnsavedRef.current) return;
+
+      event.preventDefault();
+
+      const confirmed = await ask("You have unsaved changes. Close anyway?", {
+        title: "Unsaved changes",
+        kind: "warning",
+        okLabel: "Close",
+        cancelLabel: "Cancel",
+      });
+
+      if (confirmed) await appWindow.destroy();
+    });
+
+    return () => {
+      unlisten.then((stop) => stop());
+    };
+  }, []);
 
   function newFile() {
     const id = crypto.randomUUID();
