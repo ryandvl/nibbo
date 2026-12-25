@@ -12,7 +12,7 @@ export function Sidebar() {
     <aside
       className={twMerge(
         "flex shrink-0 flex-col overflow-hidden border-r border-white/5 bg-night-950 py-4 transition-[width] duration-200",
-        isCollapsed ? "w-12" : "w-60",
+        isCollapsed ? "w-13.25" : "w-60",
       )}
     >
       <div

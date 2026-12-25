@@ -65,8 +65,9 @@ export function FileList({ isCollapsed }: IFileListProps) {
         type="button"
         onClick={newFile}
         className={twMerge(
-          "mt-4 flex h-9 shrink-0 items-center gap-3 rounded-lg border border-dashed border-night-700 px-3 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5",
+          "flex h-9 shrink-0 items-center gap-3 rounded-lg border border-dashed border-night-700 px-3 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5",
           isCollapsed && "justify-center px-0",
+          files.length && "mt-4",
         )}
       >
         <PlusIcon size={16} className="shrink-0" aria-hidden="true" />
