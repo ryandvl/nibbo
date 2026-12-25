@@ -23,6 +23,7 @@ interface IFilesContext {
   saveFile: () => Promise<void>;
   saveAs: () => Promise<void>;
   updateContent: (content: string) => void;
+  closeFile: (id?: string) => Promise<void>;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
@@ -139,11 +140,63 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     );
   }
 
+  async function closeFile(id: string | undefined = activeFile?.id) {
+    const fileIndex = files.findIndex((file) => file.id === id);
+    const file = files[fileIndex];
+
+    if (!file) return;
+
+    if (file.content !== file.savedContent) {
+      const confirmed = await ask(`"${file.name}" has unsaved changes. Close anyway?`, {
+        title: "Unsaved changes",
+        kind: "warning",
+        okLabel: "Close",
+        cancelLabel: "Cancel",
+      });
+
+      if (!confirmed) return;
+    }
+
+    setFiles((oldFiles) => oldFiles.filter((f) => f.id !== file.id));
+
+    if (file.id === activeId) {
+      const neighbor = files[fileIndex - 1] ?? files[fileIndex + 1];
+
+      setActiveId(neighbor?.id ?? null);
+    }
+  }
+
+  function getFileIndex(id: string): number {
+    return files.findIndex((file) => file.id === id);
+  }
+
+  function changeFileTab(position: number) {
+    const file = files[position];
+    if (!file) return;
+
+    setActiveId(file.id);
+  }
+
+  function previousFile() {
+    if (!activeFile) return;
+
+    changeFileTab(getFileIndex(activeFile.id) - 1);
+  }
+
+  function nextFile() {
+    if (!activeFile) return;
+
+    changeFileTab(getFileIndex(activeFile.id) + 1);
+  }
+
   const shortcuts = new Map([
     ["ctrl+shift+s", saveAs],
     ["ctrl+s", saveFile],
     ["ctrl+o", openFile],
     ["ctrl+n", newFile],
+    ["ctrl+w", closeFile],
+    ["ctrl+shift+tab", previousFile],
+    ["ctrl+tab", nextFile],
   ]);
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -171,6 +224,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         saveFile,
         saveAs,
         updateContent,
+        closeFile,
       }}
     >
       {children}
