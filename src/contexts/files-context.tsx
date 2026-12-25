@@ -91,11 +91,12 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     if (!path) return;
 
     const duplicate = files.find((file) => file.path === path && file.id !== activeFile.id);
+
+    await writeToDisk(activeFile, path);
+
     if (duplicate) {
       setFiles((prev) => prev.filter((file) => file.id !== duplicate.id));
     }
-
-    await writeToDisk(activeFile, path);
   }
 
   function updateContent(content: string) {
