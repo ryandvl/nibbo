@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 import { FileTextIcon, PlusIcon, XIcon } from "lucide-react";
 
 import { useFiles } from "../../contexts/files-context";
+import { isDirty } from "../../lib";
 
 interface IFileListProps {
   isCollapsed: boolean;
@@ -38,7 +39,7 @@ export function FileList({ isCollapsed }: IFileListProps) {
 
             {!isCollapsed && (
               <div className="absolute right-2 grid size-5 place-items-center">
-                {file.content !== file.savedContent && (
+                {isDirty(file) && (
                   <span
                     role="img"
                     aria-label="Unsaved changes"

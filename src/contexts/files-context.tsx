@@ -1,18 +1,11 @@
-import { type ReactNode, createContext, useContext, useEffect, useRef, useState } from "react";
+import { type ReactNode, createContext, useContext, useState } from "react";
 
-import { ask, open, save } from "@tauri-apps/plugin-dialog";
+import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
-import { getCurrentWindow } from "@tauri-apps/api/window";
 
-import { getFilename, getKeyCombo } from "../lib";
-
-export interface IOpenFile {
-  id: string;
-  name: string;
-  path: string | null;
-  content: string;
-  savedContent: string;
-}
+import { getFilename, isDirty, fileFilters, confirmDiscard } from "../lib";
+import { useCloseGuard, useShortcuts } from "../hooks";
+import { type IOpenFile } from "../types";
 
 interface IFilesContext {
   files: IOpenFile[];
@@ -28,48 +21,19 @@ interface IFilesContext {
 
 const FilesContext = createContext<IFilesContext | null>(null);
 
-const filters = [{ name: "Text", extensions: ["txt", "md", "markdown"] }];
-
 export function FilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<IOpenFile[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const activeFile = files.find((file) => file.id === activeId);
 
-  const hasUnsavedRef = useRef(false);
-
-  useEffect(() => {
-    hasUnsavedRef.current = files.some((file) => file.content !== file.savedContent);
-  }, [files]);
-
-  useEffect(() => {
-    const appWindow = getCurrentWindow();
-
-    const unlisten = appWindow.onCloseRequested(async (event) => {
-      if (!hasUnsavedRef.current) return;
-
-      event.preventDefault();
-
-      const confirmed = await ask("You have unsaved changes. Close anyway?", {
-        title: "Unsaved changes",
-        kind: "warning",
-        okLabel: "Close",
-        cancelLabel: "Cancel",
-      });
-
-      if (confirmed) await appWindow.destroy();
-    });
-
-    return () => {
-      unlisten.then((stop) => stop());
-    };
-  }, []);
+  useCloseGuard(files.some(isDirty));
 
   function newFile() {
     const id = crypto.randomUUID();
 
-    setFiles((oldFiles) => [
-      ...oldFiles,
+    setFiles((prev) => [
+      ...prev,
       { id, path: null, name: "untitled.md", content: "", savedContent: "" },
     ]);
 
@@ -79,7 +43,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   async function openFile() {
     const path = await open({
       multiple: false,
-      filters,
+      filters: fileFilters,
     });
     if (!path) return;
 
@@ -90,19 +54,19 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     const id = crypto.randomUUID();
     const name = getFilename(path);
 
-    setFiles((oldFiles) => [...oldFiles, { id, path, name, content, savedContent: content }]);
+    setFiles((prev) => [...prev, { id, path, name, content, savedContent: content }]);
 
     setActiveId(id);
   }
 
-  async function writeFile(file: IOpenFile, path: string) {
+  async function writeToDisk(file: IOpenFile, path: string) {
     await writeTextFile(path, file.content);
 
-    setFiles((oldFiles) =>
-      oldFiles.map((oldFile) =>
-        oldFile.id === file.id
-          ? { ...oldFile, path, name: getFilename(path), savedContent: file.content }
-          : oldFile,
+    setFiles((prev) =>
+      prev.map((other) =>
+        other.id === file.id
+          ? { ...other, path, name: getFilename(path), savedContent: file.content }
+          : other,
       ),
     );
   }
@@ -113,7 +77,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     const { path } = activeFile;
     if (!path) return saveAs();
 
-    await writeFile(activeFile, path);
+    await writeToDisk(activeFile, path);
   }
 
   async function saveAs() {
@@ -122,22 +86,20 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     const path = await save({
       title: "Save as",
       defaultPath: activeFile.name,
-      filters,
+      filters: fileFilters,
     });
     if (!path) return;
 
     const duplicate = files.find((file) => file.path === path && file.id !== activeFile.id);
     if (duplicate) {
-      setFiles((oldFiles) => oldFiles.filter((file) => file.id !== duplicate.id));
+      setFiles((prev) => prev.filter((file) => file.id !== duplicate.id));
     }
 
-    await writeFile(activeFile, path);
+    await writeToDisk(activeFile, path);
   }
 
   function updateContent(content: string) {
-    setFiles((oldFiles) =>
-      oldFiles.map((file) => (file.id === activeId ? { ...file, content } : file)),
-    );
+    setFiles((prev) => prev.map((file) => (file.id === activeId ? { ...file, content } : file)));
   }
 
   async function closeFile(id: string | undefined = activeFile?.id) {
@@ -146,18 +108,13 @@ export function FilesProvider({ children }: { children: ReactNode }) {
 
     if (!file) return;
 
-    if (file.content !== file.savedContent) {
-      const confirmed = await ask(`"${file.name}" has unsaved changes. Close anyway?`, {
-        title: "Unsaved changes",
-        kind: "warning",
-        okLabel: "Close",
-        cancelLabel: "Cancel",
-      });
+    if (isDirty(file)) {
+      const confirmed = await confirmDiscard(`"${file.name}" has unsaved changes. Close anyway?`);
 
       if (!confirmed) return;
     }
 
-    setFiles((oldFiles) => oldFiles.filter((f) => f.id !== file.id));
+    setFiles((prev) => prev.filter((other) => other.id !== file.id));
 
     if (file.id === activeId) {
       const neighbor = files[fileIndex - 1] ?? files[fileIndex + 1];
@@ -166,27 +123,11 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function getFileIndex(id: string): number {
-    return files.findIndex((file) => file.id === id);
-  }
+  function selectRelative(offset: number) {
+    const fileIndex = files.findIndex((file) => file.id === activeId);
+    const target = files[fileIndex + offset];
 
-  function changeFileTab(position: number) {
-    const file = files[position];
-    if (!file) return;
-
-    setActiveId(file.id);
-  }
-
-  function previousFile() {
-    if (!activeFile) return;
-
-    changeFileTab(getFileIndex(activeFile.id) - 1);
-  }
-
-  function nextFile() {
-    if (!activeFile) return;
-
-    changeFileTab(getFileIndex(activeFile.id) + 1);
+    if (target) setActiveId(target.id);
   }
 
   const shortcuts = new Map([
@@ -195,23 +136,10 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     ["ctrl+o", openFile],
     ["ctrl+n", newFile],
     ["ctrl+w", closeFile],
-    ["ctrl+shift+tab", previousFile],
-    ["ctrl+tab", nextFile],
+    ["ctrl+shift+tab", () => selectRelative(-1)],
+    ["ctrl+tab", () => selectRelative(1)],
   ]);
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      const action = shortcuts.get(getKeyCombo(event));
-      if (!action) return;
-
-      event.preventDefault();
-
-      action();
-    }
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  });
+  useShortcuts(shortcuts);
 
   return (
     <FilesContext
