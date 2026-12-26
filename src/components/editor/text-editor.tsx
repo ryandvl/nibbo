@@ -1,9 +1,13 @@
-import { type ChangeEvent } from "react";
+import { useDeferredValue, type ChangeEvent } from "react";
 
 import { useFiles } from "../../contexts/files-context";
+import { isMarkdown } from "../../lib";
+import { MarkdownPreview } from "./markdown-preview";
 
 export function TextEditor() {
   const { activeFile, updateContent, newFile } = useFiles();
+
+  const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
   function handleOnChange(event: ChangeEvent<HTMLTextAreaElement>) {
     updateContent(event.target.value);
@@ -23,14 +27,17 @@ export function TextEditor() {
     );
 
   return (
-    <textarea
-      key={activeFile.id} // New element per file.
-      aria-label="Text editor"
-      spellCheck={false}
-      autoFocus
-      value={activeFile.content}
-      onChange={handleOnChange}
-      className="size-full resize-none bg-transparent p-6 font-mono text-sm leading-relaxed text-zinc-200 outline-none"
-    />
+    <div key={activeFile.id} className="flex h-full">
+      <textarea
+        aria-label="Text editor"
+        spellCheck={false}
+        autoFocus
+        value={activeFile.content}
+        onChange={handleOnChange}
+        className="h-full min-w-0 flex-1 resize-none bg-transparent p-6 font-mono text-sm leading-relaxed text-zinc-200 outline-none"
+      />
+
+      {isMarkdown(activeFile) && <MarkdownPreview content={deferredContent} />}
+    </div>
   );
 }
