@@ -27,6 +27,7 @@ export function TextEditor() {
       key={activeFile.id} // New element per file.
       aria-label="Text editor"
       spellCheck={false}
+      autoFocus
       value={activeFile.content}
       onChange={handleOnChange}
       className="size-full resize-none bg-transparent p-6 font-mono text-sm leading-relaxed text-zinc-200 outline-none"
