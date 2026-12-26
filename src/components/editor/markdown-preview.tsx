@@ -7,10 +7,11 @@ import { remarkEmptyHeadings } from "../../lib";
 
 export const MarkdownPreview = memo(function MarkdownPreview({ content }: { content: string }) {
   return (
-    <div className="min-w-0 flex-1 overflow-y-auto border-l border-white/5 p-6">
+    <div className="relative min-w-0 flex-1 overflow-y-auto border-l border-white/5 p-6">
       <article className="prose max-w-none prose-invert">
         <Markdown
           remarkPlugins={[remarkGfm, remarkEmptyHeadings]}
+          remarkRehypeOptions={{ footnoteLabelProperties: { className: ["sr-only"] } }}
           components={{
             a: AnchorTag,
           }}
