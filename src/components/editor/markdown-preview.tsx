@@ -1,6 +1,7 @@
 import { memo } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import rehypeHighlight from "rehype-highlight";
 
 import { AnchorTag } from "../anchor-tag";
 import { remarkEmptyHeadings } from "../../lib";
@@ -11,6 +12,7 @@ export const MarkdownPreview = memo(function MarkdownPreview({ content }: { cont
       <article className="prose max-w-none prose-invert">
         <Markdown
           remarkPlugins={[remarkGfm, remarkEmptyHeadings]}
+          rehypePlugins={[rehypeHighlight]}
           remarkRehypeOptions={{ footnoteLabelProperties: { className: ["sr-only"] } }}
           components={{
             a: AnchorTag,
