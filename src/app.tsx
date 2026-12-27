@@ -1,8 +1,8 @@
 import { type ReactNode, useCallback, useState } from "react";
 
-import { EditorScreen, WelcomeScreen } from "./screens";
-import { FooterBar, TitleBar, Toolbar } from "./components";
-import { FilesProvider } from "./contexts/files-context";
+import { EditorScreen, WelcomeScreen } from "@/screens";
+import { FooterBar, TitleBar, Toolbar } from "@/components";
+import { FilesProvider } from "@/contexts";
 
 type TScreen = "welcome" | "editor";
 

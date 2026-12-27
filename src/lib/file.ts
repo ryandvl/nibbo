@@ -1,6 +1,6 @@
 import { ask } from "@tauri-apps/plugin-dialog";
 
-import { type IOpenFile } from "../types";
+import { type IOpenFile } from "@/types";
 
 export const fileFilters = [{ name: "Text", extensions: ["txt", "md", "markdown"] }];
 

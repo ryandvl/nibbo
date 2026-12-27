@@ -1,6 +1,6 @@
 import { type EditorState } from "@codemirror/state";
 
-import { type ICursor } from "../types";
+import { type ICursor } from "@/types";
 
 export function padNumber(value: number): string {
   return value === 0 ? "0" : String(value).padStart(2, "0");

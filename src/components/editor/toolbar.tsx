@@ -1,10 +1,10 @@
 import { FilePlusIcon, FolderOpenIcon, KeyboardIcon, SaveIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
-import { Separator } from "../separator";
 
-import { useFiles } from "../../contexts/files-context";
+import { useFiles } from "@/contexts";
 
 export function Toolbar() {
   const { activeFile, vimEnabled, openFile, saveAs, saveFile, toggleVim } = useFiles();

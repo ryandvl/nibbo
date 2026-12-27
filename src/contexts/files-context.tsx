@@ -3,9 +3,9 @@ import { type ReactNode, createContext, useContext, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
-import { getFilename, isDirty, fileFilters, confirmDiscard } from "../lib";
-import { useCloseGuard, useShortcuts } from "../hooks";
-import { type ICursor, type IOpenFile } from "../types";
+import { getFilename, isDirty, fileFilters, confirmDiscard } from "@/lib";
+import { useCloseGuard, useShortcuts } from "@/hooks";
+import { type ICursor, type IOpenFile } from "@/types";
 
 interface IFilesContext {
   files: IOpenFile[];

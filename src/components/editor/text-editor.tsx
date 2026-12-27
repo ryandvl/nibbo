@@ -5,11 +5,12 @@ import { EditorView } from "@codemirror/view";
 import { Prec } from "@codemirror/state";
 import { Vim, vim } from "@replit/codemirror-vim";
 
-import { useFiles } from "../../contexts/files-context";
-import { getCursor, isMarkdown } from "../../lib";
-import { MarkdownPreview } from "./markdown-preview";
+import { useFiles } from "@/contexts";
+import { getCursor, isMarkdown } from "@/lib";
+
 import { editorTheme } from "./editor-theme";
 import { markdownExtension } from "./markdown-extension";
+import { MarkdownPreview } from "./markdown-preview";
 
 const baseExtensions = [
   EditorView.lineWrapping,

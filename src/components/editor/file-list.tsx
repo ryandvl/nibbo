@@ -2,8 +2,8 @@ import { twMerge } from "tailwind-merge";
 
 import { FileTextIcon, PlusIcon, XIcon } from "lucide-react";
 
-import { useFiles } from "../../contexts/files-context";
-import { isDirty } from "../../lib";
+import { useFiles } from "@/contexts";
+import { isDirty } from "@/lib";
 
 interface IFileListProps {
   isCollapsed: boolean;

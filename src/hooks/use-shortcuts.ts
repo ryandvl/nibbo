@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { getKeyCombo } from "../lib";
+import { getKeyCombo } from "@/lib";
 
 export function useShortcuts(shortcuts: Map<string, () => void>) {
   useEffect(() => {

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
 
-import { confirmDiscard } from "../lib";
+import { confirmDiscard } from "@/lib";
 
 export function useCloseGuard(hasUnsavedChanges: boolean) {
   const hasUnsavedChangesRef = useRef(hasUnsavedChanges);

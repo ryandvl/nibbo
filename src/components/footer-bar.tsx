@@ -1,5 +1,5 @@
-import { useFiles } from "../contexts/files-context";
-import { countWords, padNumber } from "../lib";
+import { useFiles } from "@/contexts";
+import { countWords, padNumber } from "@/lib";
 
 export function FooterBar() {
   const { activeFile, cursor } = useFiles();

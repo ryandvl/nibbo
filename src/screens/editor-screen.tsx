@@ -1,4 +1,4 @@
-import { Sidebar, TextEditor } from "../components";
+import { Sidebar, TextEditor } from "@/components";
 
 export function EditorScreen() {
   return (
