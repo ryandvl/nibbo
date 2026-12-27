@@ -3,7 +3,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 
-import { AnchorTag } from "../anchor-tag";
+import { AnchorTag } from "../anchor-tag.tsx";
 import { remarkEmptyHeadings } from "../../lib";
 
 export const MarkdownPreview = memo(function MarkdownPreview({ content }: { content: string }) {

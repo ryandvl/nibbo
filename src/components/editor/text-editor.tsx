@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect } from "react";
+import { useDeferredValue, useEffect, useMemo } from "react";
 
 import CodeMirror, { type ViewUpdate } from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
@@ -9,6 +9,7 @@ import { useFiles } from "../../contexts/files-context";
 import { getCursor, isMarkdown } from "../../lib";
 import { MarkdownPreview } from "./markdown-preview";
 import { editorTheme } from "./editor-theme";
+import { markdownExtension } from "./markdown-extension";
 
 const baseExtensions = [
   EditorView.lineWrapping,
@@ -23,13 +24,19 @@ const basicSetup = {
   closeBrackets: false,
 };
 
-const vimExtensions = [Prec.highest(vim({ status: true })), ...baseExtensions];
+const vimExtension = Prec.highest(vim({ status: true }));
 
 export function TextEditor() {
   const { activeFile, vimEnabled, updateContent, newFile, setCursor, saveFile, closeFile } =
     useFiles();
 
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
+
+  const isMarkdownFile = activeFile !== undefined && isMarkdown(activeFile);
+  const extensions = useMemo(
+    () => [vimEnabled ? vimExtension : [], baseExtensions, isMarkdownFile ? markdownExtension : []],
+    [vimEnabled, isMarkdownFile],
+  );
 
   function handleUpdate({ state, docChanged, selectionSet, focusChanged }: ViewUpdate) {
     if (docChanged || selectionSet || focusChanged) setCursor(getCursor(state));
@@ -61,13 +68,13 @@ export function TextEditor() {
         height="100%"
         theme={editorTheme}
         basicSetup={basicSetup}
-        extensions={vimEnabled ? vimExtensions : baseExtensions}
+        extensions={extensions}
         onChange={updateContent}
         onUpdate={handleUpdate}
         className="h-full min-w-0 flex-1"
       />
 
-      {isMarkdown(activeFile) && <MarkdownPreview content={deferredContent} />}
+      {isMarkdownFile && <MarkdownPreview content={deferredContent} />}
     </div>
   );
 }
