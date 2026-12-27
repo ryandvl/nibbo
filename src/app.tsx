@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useState } from "react";
 
 import { EditorScreen, WelcomeScreen } from "./screens";
-import { TitleBar, Toolbar } from "./components";
+import { FooterBar, TitleBar, Toolbar } from "./components";
 import { FilesProvider } from "./contexts/files-context";
 
 type TScreen = "welcome" | "editor";
@@ -22,6 +22,8 @@ export function App() {
         <TitleBar>{screen === "editor" && <Toolbar />}</TitleBar>
 
         <div className="min-h-0 flex-1">{screens[screen]}</div>
+
+        {screen === "editor" && <FooterBar />}
       </div>
     </FilesProvider>
   );

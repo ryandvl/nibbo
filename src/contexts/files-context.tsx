@@ -5,11 +5,12 @@ import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
 import { getFilename, isDirty, fileFilters, confirmDiscard } from "../lib";
 import { useCloseGuard, useShortcuts } from "../hooks";
-import { type IOpenFile } from "../types";
+import { type ICursor, type IOpenFile } from "../types";
 
 interface IFilesContext {
   files: IOpenFile[];
   activeFile: IOpenFile | undefined;
+  cursor: ICursor;
   selectFile: (id: string) => void;
   newFile: () => void;
   openFile: () => Promise<void>;
@@ -17,6 +18,7 @@ interface IFilesContext {
   saveAs: () => Promise<void>;
   updateContent: (content: string) => void;
   closeFile: (id?: string) => Promise<void>;
+  setCursor: (cursor: ICursor) => void;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
@@ -24,6 +26,7 @@ const FilesContext = createContext<IFilesContext | null>(null);
 export function FilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<IOpenFile[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [cursor, setCursor] = useState<ICursor>({ line: 1, column: 1 });
 
   const activeFile = files.find((file) => file.id === activeId);
 
@@ -147,6 +150,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
       value={{
         files,
         activeFile,
+        cursor,
         selectFile: setActiveId,
         newFile,
         openFile,
@@ -154,6 +158,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         saveAs,
         updateContent,
         closeFile,
+        setCursor,
       }}
     >
       {children}

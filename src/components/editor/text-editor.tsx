@@ -1,16 +1,22 @@
-import { useDeferredValue, type ChangeEvent } from "react";
+import { type SyntheticEvent, useDeferredValue, type ChangeEvent } from "react";
 
 import { useFiles } from "../../contexts/files-context";
-import { isMarkdown } from "../../lib";
+import { getCursor, isMarkdown } from "../../lib";
 import { MarkdownPreview } from "./markdown-preview";
 
 export function TextEditor() {
-  const { activeFile, updateContent, newFile } = useFiles();
+  const { activeFile, updateContent, newFile, setCursor } = useFiles();
 
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
   function handleOnChange(event: ChangeEvent<HTMLTextAreaElement>) {
     updateContent(event.target.value);
+  }
+
+  function handleCursor(event: SyntheticEvent<HTMLTextAreaElement>) {
+    const { value, selectionStart } = event.currentTarget;
+
+    setCursor(getCursor(value, selectionStart));
   }
 
   if (!activeFile)
@@ -33,6 +39,8 @@ export function TextEditor() {
         spellCheck={false}
         autoFocus
         value={activeFile.content}
+        onSelect={handleCursor}
+        onFocus={handleCursor}
         onChange={handleOnChange}
         className="h-full min-w-0 flex-1 resize-none bg-transparent p-6 font-mono text-sm leading-relaxed text-zinc-200 outline-none"
       />
