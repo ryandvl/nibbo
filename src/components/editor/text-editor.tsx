@@ -1,22 +1,32 @@
-import { type SyntheticEvent, useDeferredValue, type ChangeEvent } from "react";
+import { useDeferredValue } from "react";
+import CodeMirror, { type ViewUpdate } from "@uiw/react-codemirror";
+import { EditorView } from "@codemirror/view";
 
 import { useFiles } from "../../contexts/files-context";
 import { getCursor, isMarkdown } from "../../lib";
 import { MarkdownPreview } from "./markdown-preview";
+import { editorTheme } from "./editor-theme";
+
+const baseExtensions = [
+  EditorView.lineWrapping,
+  EditorView.contentAttributes.of({ "aria-label": "Text editor" }),
+];
+
+const basicSetup = {
+  lineNumbers: false,
+  foldGutter: false,
+  highlightActiveLine: false,
+  autocompletion: false,
+  closeBrackets: false,
+};
 
 export function TextEditor() {
   const { activeFile, updateContent, newFile, setCursor } = useFiles();
 
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
-  function handleOnChange(event: ChangeEvent<HTMLTextAreaElement>) {
-    updateContent(event.target.value);
-  }
-
-  function handleCursor(event: SyntheticEvent<HTMLTextAreaElement>) {
-    const { value, selectionStart } = event.currentTarget;
-
-    setCursor(getCursor(value, selectionStart));
+  function handleUpdate({ state, docChanged, selectionSet, focusChanged }: ViewUpdate) {
+    if (docChanged || selectionSet || focusChanged) setCursor(getCursor(state));
   }
 
   if (!activeFile)
@@ -34,15 +44,16 @@ export function TextEditor() {
 
   return (
     <div key={activeFile.id} className="flex h-full">
-      <textarea
-        aria-label="Text editor"
-        spellCheck={false}
+      <CodeMirror
         autoFocus
         value={activeFile.content}
-        onSelect={handleCursor}
-        onFocus={handleCursor}
-        onChange={handleOnChange}
-        className="h-full min-w-0 flex-1 resize-none bg-transparent p-6 font-mono text-sm leading-relaxed text-zinc-200 outline-none"
+        height="100%"
+        theme={editorTheme}
+        basicSetup={basicSetup}
+        extensions={baseExtensions}
+        onChange={updateContent}
+        onUpdate={handleUpdate}
+        className="h-full min-w-0 flex-1"
       />
 
       {isMarkdown(activeFile) && <MarkdownPreview content={deferredContent} />}

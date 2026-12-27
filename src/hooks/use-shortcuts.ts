@@ -9,12 +9,13 @@ export function useShortcuts(shortcuts: Map<string, () => void>) {
       if (!action) return;
 
       event.preventDefault();
+      event.stopPropagation();
 
       action();
     }
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown, true);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
   });
 }
