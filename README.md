@@ -30,12 +30,14 @@ A lightweight notepad for your desktop. Open, write and save your notes, fast an
 ## 🧰 Tech Stack
 
 - [Tauri](https://tauri.app/) — lightweight desktop app framework
-- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) — user interface
-- [Tailwind CSS](https://tailwindcss.com/) — styling
-- [Vite](https://vite.dev/) — build tool and dev server
 - [Rust](https://www.rust-lang.org/) — native backend
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) — user interface
+- [Vite](https://vite.dev/) — build tool and dev server
+- [Tailwind CSS](https://tailwindcss.com/) + [Typography](https://github.com/tailwindlabs/tailwindcss-typography) — styling
+- [react-markdown](https://github.com/remarkjs/react-markdown) + [remark-gfm](https://github.com/remarkjs/remark-gfm) — markdown preview
+- [rehype-highlight](https://github.com/rehypejs/rehype-highlight) — syntax highlighting in code blocks
 - [Lucide](https://lucide.dev/) — icons
-- [react-markdown](https://github.com/remarkjs/react-markdown) — markdown preview
+- [Prettier](https://prettier.io/) — code formatting
 
 ---
 
