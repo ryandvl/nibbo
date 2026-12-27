@@ -7,7 +7,7 @@ import { Separator } from "../separator";
 import { useFiles } from "../../contexts/files-context";
 
 export function Toolbar() {
-  const { vimEnabled, openFile, saveAs, saveFile, toggleVim } = useFiles();
+  const { activeFile, vimEnabled, openFile, saveAs, saveFile, toggleVim } = useFiles();
 
   return (
     <>
@@ -15,8 +15,12 @@ export function Toolbar() {
 
       <div role="toolbar" aria-label="File actions" className="flex items-center gap-2">
         <ToolbarButton label="Open" icon={FolderOpenIcon} onClick={openFile} />
-        <ToolbarButton label="Save" icon={SaveIcon} onClick={saveFile} />
-        <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={saveAs} />
+        {activeFile && (
+          <>
+            <ToolbarButton label="Save" icon={SaveIcon} onClick={saveFile} />
+            <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={saveAs} />
+          </>
+        )}
       </div>
 
       <button
