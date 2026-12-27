@@ -1,4 +1,5 @@
 import { type ReactNode } from "react";
+
 import { WindowControls } from "./window/window-controls";
 
 interface ITitleBarProps {
@@ -15,9 +16,9 @@ export function TitleBar({ children }: ITitleBarProps) {
         Nibbo
       </span>
 
-      {children}
-
-      <div data-tauri-drag-region className="h-full flex-1" />
+      <div data-tauri-drag-region className="flex h-full flex-1 items-center">
+        {children}
+      </div>
 
       <WindowControls />
     </header>

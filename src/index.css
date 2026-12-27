@@ -24,6 +24,7 @@ body,
   --color-night-900: #16131f;
   --color-night-800: #221d30;
   --color-night-700: #2a2438;
+  --color-muted: #a9a1bd;
 
   --color-heading: var(--color-zinc-50);
 }

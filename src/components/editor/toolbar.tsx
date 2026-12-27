@@ -1,4 +1,5 @@
-import { FilePlusIcon, FolderOpenIcon, SaveIcon } from "lucide-react";
+import { FilePlusIcon, FolderOpenIcon, KeyboardIcon, SaveIcon } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 import { ToolbarButton } from "./toolbar-button";
 import { Separator } from "../separator";
@@ -6,21 +7,33 @@ import { Separator } from "../separator";
 import { useFiles } from "../../contexts/files-context";
 
 export function Toolbar() {
-  const { openFile, saveAs, saveFile } = useFiles();
+  const { vimEnabled, openFile, saveAs, saveFile, toggleVim } = useFiles();
 
   return (
     <>
       <Separator orientation="vertical" className="mr-2 ml-4" />
 
-      <div
-        role="toolbar"
-        aria-label="File actions"
-        className="flex items-center justify-center gap-2"
-      >
+      <div role="toolbar" aria-label="File actions" className="flex items-center gap-2">
         <ToolbarButton label="Open" icon={FolderOpenIcon} onClick={openFile} />
         <ToolbarButton label="Save" icon={SaveIcon} onClick={saveFile} />
         <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={saveAs} />
       </div>
+
+      <button
+        type="button"
+        aria-pressed={vimEnabled}
+        onClick={toggleVim}
+        onMouseDown={(event) => event.preventDefault()}
+        className={twMerge(
+          "ml-auto flex h-9 items-center gap-2 rounded-lg bg-muted/5 px-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-white/10",
+          vimEnabled && "bg-ink-400/16 text-ink-400 hover:bg-ink-400/25",
+        )}
+      >
+        <KeyboardIcon size={18} aria-hidden="true" />
+        Vim
+      </button>
+
+      <Separator orientation="vertical" className="mx-3" />
     </>
   );
 }

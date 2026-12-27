@@ -20,7 +20,7 @@ export function WindowButton({ label, onClick, icon: Icon, danger }: IWindowButt
         danger && "hover:bg-red-500/15 hover:text-red-400",
       )}
     >
-      <Icon size={16} aria-hidden="true" />
+      <Icon size={20} aria-hidden="true" />
     </button>
   );
 }

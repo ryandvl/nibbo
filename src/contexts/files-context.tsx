@@ -11,6 +11,7 @@ interface IFilesContext {
   files: IOpenFile[];
   activeFile: IOpenFile | undefined;
   cursor: ICursor;
+  vimEnabled: boolean;
   selectFile: (id: string) => void;
   newFile: () => void;
   openFile: () => Promise<void>;
@@ -19,6 +20,7 @@ interface IFilesContext {
   updateContent: (content: string) => void;
   closeFile: (id?: string) => Promise<void>;
   setCursor: (cursor: ICursor) => void;
+  toggleVim: () => void;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
@@ -27,6 +29,9 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   const [files, setFiles] = useState<IOpenFile[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [cursor, setCursor] = useState<ICursor>({ line: 1, column: 1 });
+  const [vimEnabled, setVimEnabled] = useState<boolean>(
+    () => localStorage.getItem("vim") === "true",
+  );
 
   const activeFile = files.find((file) => file.id === activeId);
 
@@ -134,6 +139,12 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     if (target) setActiveId(target.id);
   }
 
+  function toggleVim() {
+    localStorage.setItem("vim", String(!vimEnabled));
+
+    setVimEnabled(!vimEnabled);
+  }
+
   const shortcuts = new Map([
     ["ctrl+shift+s", saveAs],
     ["ctrl+s", saveFile],
@@ -151,6 +162,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         files,
         activeFile,
         cursor,
+        vimEnabled,
         selectFile: setActiveId,
         newFile,
         openFile,
@@ -159,6 +171,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         updateContent,
         closeFile,
         setCursor,
+        toggleVim,
       }}
     >
       {children}

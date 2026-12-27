@@ -1,6 +1,9 @@
-import { useDeferredValue } from "react";
+import { useDeferredValue, useEffect } from "react";
+
 import CodeMirror, { type ViewUpdate } from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
+import { Prec } from "@codemirror/state";
+import { Vim, vim } from "@replit/codemirror-vim";
 
 import { useFiles } from "../../contexts/files-context";
 import { getCursor, isMarkdown } from "../../lib";
@@ -20,14 +23,22 @@ const basicSetup = {
   closeBrackets: false,
 };
 
+const vimExtensions = [Prec.highest(vim({ status: true })), ...baseExtensions];
+
 export function TextEditor() {
-  const { activeFile, updateContent, newFile, setCursor } = useFiles();
+  const { activeFile, vimEnabled, updateContent, newFile, setCursor, saveFile, closeFile } =
+    useFiles();
 
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
   function handleUpdate({ state, docChanged, selectionSet, focusChanged }: ViewUpdate) {
     if (docChanged || selectionSet || focusChanged) setCursor(getCursor(state));
   }
+
+  useEffect(() => {
+    Vim.defineEx("write", "w", () => saveFile());
+    Vim.defineEx("quit", "q", () => closeFile());
+  });
 
   if (!activeFile)
     return (
@@ -50,7 +61,7 @@ export function TextEditor() {
         height="100%"
         theme={editorTheme}
         basicSetup={basicSetup}
-        extensions={baseExtensions}
+        extensions={vimEnabled ? vimExtensions : baseExtensions}
         onChange={updateContent}
         onUpdate={handleUpdate}
         className="h-full min-w-0 flex-1"
