@@ -14,11 +14,16 @@ export function Toolbar() {
       <Separator orientation="vertical" className="mr-2 ml-4" />
 
       <div role="toolbar" aria-label="File actions" className="flex items-center gap-2">
-        <ToolbarButton label="Open" icon={FolderOpenIcon} onClick={openFile} />
+        <ToolbarButton label="Open" shortcut="Ctrl+O" icon={FolderOpenIcon} onClick={openFile} />
         {activeFile && (
           <>
-            <ToolbarButton label="Save" icon={SaveIcon} onClick={saveFile} />
-            <ToolbarButton label="Save as" icon={FilePlusIcon} onClick={saveAs} />
+            <ToolbarButton label="Save" shortcut="Ctrl+S" icon={SaveIcon} onClick={saveFile} />
+            <ToolbarButton
+              label="Save as"
+              shortcut="Ctrl+Shift+S"
+              icon={FilePlusIcon}
+              onClick={saveAs}
+            />
           </>
         )}
       </div>

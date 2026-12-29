@@ -2,14 +2,16 @@ import { type LucideIcon } from "lucide-react";
 
 interface IToolbarButtonProps {
   label: string;
+  shortcut: string;
   icon: LucideIcon;
   onClick: () => void;
 }
 
-export function ToolbarButton({ label, onClick, icon: Icon }: IToolbarButtonProps) {
+export function ToolbarButton({ label, shortcut, icon: Icon, onClick }: IToolbarButtonProps) {
   return (
     <button
       type="button"
+      title={`${label} (${shortcut})`}
       onClick={onClick}
       className="flex h-9 items-center gap-2 rounded-lg px-2 text-sm font-medium text-zinc-200 transition-colors duration-200 hover:bg-white/10"
     >

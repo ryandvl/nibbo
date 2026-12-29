@@ -63,6 +63,7 @@ export function FileList({ isCollapsed }: IFileListProps) {
 
       <button
         type="button"
+        title="New file (Ctrl+N)"
         onClick={newFile}
         className={twMerge(
           "flex h-9 shrink-0 items-center gap-3 rounded-lg border border-dashed border-night-700 px-3 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5",
