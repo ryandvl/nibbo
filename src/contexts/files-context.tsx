@@ -3,7 +3,7 @@ import { type ReactNode, createContext, useContext, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
-import { getFilename, isDirty, fileFilters, confirmDiscard } from "@/lib";
+import { getFilename, isDirty, fileFilters, confirmDiscard, showError } from "@/lib";
 import { useCloseGuard, useShortcuts } from "@/hooks";
 import { type ICursor, type IOpenFile } from "@/types";
 
@@ -58,7 +58,15 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     const existing = files.find((file) => file.path === path);
     if (existing) return setActiveId(existing.id);
 
-    const content = await readTextFile(path);
+    let content: string;
+
+    try {
+      content = await readTextFile(path);
+    } catch {
+      await showError(`Could not open "${getFilename(path)}".`);
+      return;
+    }
+
     const id = crypto.randomUUID();
     const name = getFilename(path);
 
@@ -67,8 +75,14 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     setActiveId(id);
   }
 
-  async function writeToDisk(file: IOpenFile, path: string) {
-    await writeTextFile(path, file.content);
+  async function writeToDisk(file: IOpenFile, path: string): Promise<boolean> {
+    try {
+      await writeTextFile(path, file.content);
+    } catch {
+      await showError(`Could not save "${getFilename(path)}".`);
+
+      return false;
+    }
 
     setFiles((prev) =>
       prev.map((other) =>
@@ -77,6 +91,8 @@ export function FilesProvider({ children }: { children: ReactNode }) {
           : other,
       ),
     );
+
+    return true;
   }
 
   async function saveFile() {
@@ -100,9 +116,9 @@ export function FilesProvider({ children }: { children: ReactNode }) {
 
     const duplicate = files.find((file) => file.path === path && file.id !== activeFile.id);
 
-    await writeToDisk(activeFile, path);
+    const saved = await writeToDisk(activeFile, path);
 
-    if (duplicate) {
+    if (saved && duplicate) {
       setFiles((prev) => prev.filter((file) => file.id !== duplicate.id));
     }
   }

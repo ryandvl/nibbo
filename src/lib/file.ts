@@ -1,4 +1,4 @@
-import { ask } from "@tauri-apps/plugin-dialog";
+import { ask, message } from "@tauri-apps/plugin-dialog";
 
 import { type IOpenFile } from "@/types";
 
@@ -15,6 +15,10 @@ export function confirmDiscard(message: string): Promise<boolean> {
     okLabel: "Close",
     cancelLabel: "Cancel",
   });
+}
+
+export function showError(text: string) {
+  return message(text, { title: "Nibbo", kind: "error" });
 }
 
 export function isMarkdown(file: IOpenFile): boolean {
