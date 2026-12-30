@@ -5,13 +5,14 @@ import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
 import { getFilename, isDirty, fileFilters, confirmDiscard, showError } from "@/lib";
 import { useCloseGuard, useShortcuts } from "@/hooks";
-import { type ICursor, type IOpenFile } from "@/types";
+import { type TVimMode, type ICursor, type IOpenFile } from "@/types";
 
 interface IFilesContext {
   files: IOpenFile[];
   activeFile: IOpenFile | undefined;
   cursor: ICursor;
   vimEnabled: boolean;
+  vimMode: TVimMode;
   selectFile: (id: string) => void;
   newFile: () => void;
   openFile: () => Promise<void>;
@@ -21,6 +22,7 @@ interface IFilesContext {
   closeFile: (id?: string) => Promise<void>;
   setCursor: (cursor: ICursor) => void;
   toggleVim: () => void;
+  setVimMode: (mode: TVimMode) => void;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
@@ -32,6 +34,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   const [vimEnabled, setVimEnabled] = useState<boolean>(
     () => localStorage.getItem("vim") === "true",
   );
+  const [vimMode, setVimMode] = useState<TVimMode>("normal");
 
   const activeFile = files.find((file) => file.id === activeId);
 
@@ -179,6 +182,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         activeFile,
         cursor,
         vimEnabled,
+        vimMode,
         selectFile: setActiveId,
         newFile,
         openFile,
@@ -188,6 +192,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         closeFile,
         setCursor,
         toggleVim,
+        setVimMode,
       }}
     >
       {children}

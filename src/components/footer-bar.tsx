@@ -1,13 +1,35 @@
+import { twMerge } from "tailwind-merge";
+
 import { useFiles } from "@/contexts";
 import { countWords, padNumber } from "@/lib";
+import { type TVimMode } from "@/types";
+
+const modeColors: Record<TVimMode, string> = {
+  normal: "bg-ink-600",
+  insert: "bg-emerald-700",
+  visual: "bg-amber-700",
+  "visual line": "bg-amber-700",
+  "visual block": "bg-amber-700",
+  replace: "bg-red-700",
+};
 
 export function FooterBar() {
-  const { activeFile, cursor } = useFiles();
+  const { activeFile, cursor, vimEnabled, vimMode } = useFiles();
 
   if (!activeFile) return;
 
   return (
     <footer className="flex h-8 w-full items-center gap-4 border-t border-white/5 bg-night-900 px-6 text-sm text-zinc-400">
+      {vimEnabled && (
+        <span
+          className={twMerge(
+            "rounded px-2 py-0.5 font-mono font-bold tracking-[0.06em] text-white uppercase",
+            modeColors[vimMode],
+          )}
+        >
+          {vimMode}
+        </span>
+      )}
       <span>{activeFile.name}</span>
 
       <div className="flex-1" />
