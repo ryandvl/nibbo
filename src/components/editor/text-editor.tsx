@@ -18,7 +18,7 @@ const baseExtensions = [
 ];
 
 const basicSetup = {
-  lineNumbers: false,
+  lineNumbers: true,
   foldGutter: false,
   highlightActiveLine: false,
   autocompletion: false,
