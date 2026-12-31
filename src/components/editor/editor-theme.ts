@@ -19,6 +19,10 @@ export const editorTheme = EditorView.theme(
     ".cm-cursor": { borderLeftColor: "var(--color-ink-400)" },
     "&.cm-focused .cm-fat-cursor": { background: "var(--color-ink-400) !important" },
     "&:not(.cm-focused) .cm-fat-cursor": { outlineColor: "var(--color-ink-400) !important" },
+    ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground":
+      {
+        background: "color-mix(in srgb, var(--color-ink-400) 25%, transparent)",
+      },
     ".cm-panels": {
       backgroundColor: "var(--color-night-900)",
       color: "var(--color-zinc-300)",

@@ -10,7 +10,7 @@ export function TitleBar({ children }: ITitleBarProps) {
   return (
     <header
       data-tauri-drag-region
-      className="flex h-16 items-center border-b border-white/5 bg-night-900 pl-6 select-none"
+      className="flex h-16 items-center border-b border-overlay/5 bg-night-900 pl-6 select-none"
     >
       <span data-tauri-drag-region className="text-xl font-extrabold text-heading">
         Nibbo

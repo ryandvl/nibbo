@@ -88,3 +88,8 @@
 .prose :not(pre) > code::after {
   content: none;
 }
+
+:root:not(.dark) .prose pre {
+  background: var(--color-night-900);
+  color: var(--color-zinc-200);
+}

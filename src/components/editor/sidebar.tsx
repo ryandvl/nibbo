@@ -11,7 +11,7 @@ export function Sidebar() {
   return (
     <aside
       className={twMerge(
-        "flex shrink-0 flex-col overflow-hidden border-r border-white/5 bg-night-950 py-4 transition-[width] duration-200",
+        "flex shrink-0 flex-col overflow-hidden border-r border-overlay/5 bg-night-950 py-4 transition-[width] duration-200",
         isCollapsed ? "w-13.25" : "w-60",
       )}
     >
@@ -30,7 +30,7 @@ export function Sidebar() {
           aria-expanded={!isCollapsed}
           aria-controls="file-list"
           className={twMerge(
-            "grid size-8 place-items-center rounded-lg hover:bg-white/10",
+            "grid size-8 place-items-center rounded-lg hover:bg-overlay/10",
             !isCollapsed && "-mr-1.5",
           )}
         >

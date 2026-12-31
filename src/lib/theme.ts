@@ -1,0 +1,16 @@
+export const themes = ["light", "dark"] as const;
+
+export type TTheme = (typeof themes)[number];
+
+export function getTheme(): TTheme {
+  const saved = localStorage.getItem("theme");
+
+  const theme = themes.find((theme) => theme === saved);
+  if (theme) return theme;
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+export function applyTheme(theme: TTheme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+}

@@ -16,8 +16,11 @@ export const MarkdownPreview = memo(function MarkdownPreview({
   ref,
 }: IMarkdownPreviewProps) {
   return (
-    <div ref={ref} className="relative min-w-0 flex-1 overflow-y-auto border-l border-white/5 p-6">
-      <article className="prose max-w-none prose-invert">
+    <div
+      ref={ref}
+      className="relative min-w-0 flex-1 overflow-y-auto border-l border-overlay/5 p-6"
+    >
+      <article className="prose max-w-none dark:prose-invert">
         <Markdown
           remarkPlugins={[remarkGfm, remarkEmptyHeadings]}
           rehypePlugins={[rehypeHighlight]}

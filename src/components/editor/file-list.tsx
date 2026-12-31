@@ -19,7 +19,7 @@ export function FileList({ isCollapsed }: IFileListProps) {
           <li
             key={file.id}
             className={twMerge(
-              "group relative flex h-9 shrink-0 items-center rounded-lg text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5",
+              "group relative flex h-9 shrink-0 items-center rounded-lg text-sm text-zinc-300 transition-colors duration-200 hover:bg-overlay/5",
               file.id === activeFile?.id && "bg-ink-400/15 text-zinc-50 hover:bg-ink-400/25",
             )}
           >
@@ -51,7 +51,7 @@ export function FileList({ isCollapsed }: IFileListProps) {
                   type="button"
                   aria-label={`Close ${file.name}`}
                   onClick={() => closeFile(file.id)}
-                  className="absolute inset-0 grid place-items-center rounded opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-white/10"
+                  className="absolute inset-0 grid place-items-center rounded opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-overlay/10"
                 >
                   <XIcon size={16} aria-hidden="true" />
                 </button>
@@ -66,7 +66,7 @@ export function FileList({ isCollapsed }: IFileListProps) {
         title="New file (Ctrl+N)"
         onClick={newFile}
         className={twMerge(
-          "flex h-9 shrink-0 items-center gap-3 rounded-lg border border-dashed border-night-700 px-3 text-sm text-zinc-300 transition-colors duration-200 hover:bg-white/5",
+          "flex h-9 shrink-0 items-center gap-3 rounded-lg border border-dashed border-night-700 px-3 text-sm text-zinc-300 transition-colors duration-200 hover:bg-overlay/5",
           isCollapsed && "justify-center px-0",
           files.length && "mt-4",
         )}

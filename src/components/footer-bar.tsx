@@ -19,7 +19,7 @@ export function FooterBar() {
   if (!activeFile) return;
 
   return (
-    <footer className="flex h-8 w-full items-center gap-4 border-t border-white/5 bg-night-900 px-6 text-sm text-zinc-400">
+    <footer className="flex h-8 w-full items-center gap-4 border-t border-overlay/5 bg-night-900 px-6 text-sm text-zinc-400">
       {vimEnabled && (
         <span
           className={twMerge(

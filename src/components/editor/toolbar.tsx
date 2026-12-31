@@ -3,6 +3,7 @@ import { twMerge } from "tailwind-merge";
 
 import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
+import { ThemeSwitcher } from "./theme-switcher";
 
 import { useFiles } from "@/contexts";
 
@@ -34,13 +35,14 @@ export function Toolbar() {
         onClick={toggleVim}
         onMouseDown={(event) => event.preventDefault()}
         className={twMerge(
-          "ml-auto flex h-9 items-center gap-2 rounded-lg bg-muted/5 px-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-white/10",
+          "ml-auto flex h-9 items-center gap-2 rounded-lg bg-muted/5 px-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-overlay/10",
           vimEnabled && "bg-ink-400/16 text-ink-400 hover:bg-ink-400/25",
         )}
       >
         <KeyboardIcon size={18} aria-hidden="true" />
         Vim
       </button>
+      <ThemeSwitcher />
 
       <Separator orientation="vertical" className="mx-3" />
     </>

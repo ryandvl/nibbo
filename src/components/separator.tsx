@@ -11,7 +11,7 @@ export function Separator({ orientation = "horizontal", className }: ISeparatorP
       role="separator"
       aria-orientation={orientation}
       className={twMerge(
-        "shrink-0 rounded-full bg-white/15",
+        "shrink-0 rounded-full bg-overlay/15",
         orientation === "vertical" ? "h-5 w-px" : "h-px w-full",
         className,
       )}
