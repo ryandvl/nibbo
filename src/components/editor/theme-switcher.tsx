@@ -39,6 +39,7 @@ export function ThemeSwitcher() {
     if (!step) return;
 
     event.preventDefault();
+    if (event.repeat) return;
 
     const options = [...event.currentTarget.querySelectorAll<HTMLElement>("[aria-pressed]")];
     const index = options.findIndex((option) => option === document.activeElement);
