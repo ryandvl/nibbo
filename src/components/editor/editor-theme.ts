@@ -2,6 +2,10 @@ import { EditorView } from "@codemirror/view";
 
 export const editorTheme = EditorView.theme(
   {
+    // Blinking with opacity leaves marks on WebKitGTK when switching workspaces
+    "@keyframes cm-blink": { "50%": { visibility: "hidden" } },
+    "@keyframes cm-blink2": { "50%": { visibility: "hidden" } },
+
     "&": {
       height: "100%",
       backgroundColor: "transparent",
@@ -14,6 +18,7 @@ export const editorTheme = EditorView.theme(
     ".cm-line": { padding: "0 16px" },
     ".cm-cursor": { borderLeftColor: "var(--color-ink-400)" },
     "&.cm-focused .cm-fat-cursor": { background: "var(--color-ink-400) !important" },
+    "&:not(.cm-focused) .cm-fat-cursor": { outlineColor: "var(--color-ink-400) !important" },
     ".cm-panels": {
       backgroundColor: "var(--color-night-900)",
       color: "var(--color-zinc-300)",
