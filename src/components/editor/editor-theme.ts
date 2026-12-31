@@ -23,6 +23,12 @@ export const editorTheme = EditorView.theme(
       {
         background: "color-mix(in srgb, var(--color-ink-400) 25%, transparent)",
       },
+    ".cm-selectionMatch": {
+      backgroundColor: "color-mix(in srgb, var(--color-ink-400) 15%, transparent)",
+    },
+    ".cm-searchMatch": {
+      backgroundColor: "color-mix(in srgb, var(--color-amber-300) 35%, transparent)",
+    },
     ".cm-panels": {
       backgroundColor: "var(--color-night-900)",
       color: "var(--color-zinc-300)",
