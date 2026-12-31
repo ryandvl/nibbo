@@ -12,5 +12,14 @@ export function getTheme(): TTheme {
 }
 
 export function applyTheme(theme: TTheme) {
-  document.documentElement.classList.toggle("dark", theme === "dark");
+  function updateClass() {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }
+
+  if (!document.startViewTransition) {
+    updateClass();
+    return;
+  }
+
+  document.startViewTransition(updateClass).ready.catch(() => {});
 }
