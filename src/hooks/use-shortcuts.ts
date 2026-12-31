@@ -5,6 +5,8 @@ import { getKeyCombo } from "@/lib";
 export function useShortcuts(shortcuts: Map<string, () => void>) {
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
+      if (document.querySelector("dialog[open]")) return;
+
       const action = shortcuts.get(getKeyCombo(event));
       if (!action) return;
 
