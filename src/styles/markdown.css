@@ -1,0 +1,90 @@
+.prose :is(h1, h2, h3, h4) {
+  color: var(--color-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.prose h1 {
+  margin-bottom: 16px;
+}
+
+.prose h2 {
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.prose h1 + p {
+  margin-top: 0;
+  color: var(--color-muted);
+}
+
+.prose a {
+  color: var(--color-ink-400);
+  font-weight: 500;
+}
+
+.prose a:hover {
+  color: var(--color-ink-50);
+}
+
+.prose blockquote {
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--color-ink-400);
+  color: var(--color-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.prose blockquote p {
+  margin: 8px 0;
+}
+
+.prose blockquote p::before,
+.prose blockquote p::after {
+  content: none;
+}
+
+.prose .task-list-item {
+  list-style: none;
+}
+
+.prose .task-list-item:has(> input:checked, > p > input:checked):not(:has(ul, ol)) {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.prose .task-list-item:has(> input:checked, > p > input:checked):not(:has(ul, ol)) :is(strong, a) {
+  color: inherit;
+}
+
+.prose .task-list-item input {
+  appearance: none;
+  float: left;
+  width: 20px;
+  height: 20px;
+  margin: 4px 0 0 -32px;
+  border: 1.5px solid var(--color-zinc-500);
+  border-radius: 6px;
+}
+
+.prose .task-list-item input:checked {
+  border-color: var(--color-ink-400);
+  background: var(--color-ink-400) url("../assets/check.svg") center / 14px no-repeat;
+}
+
+.prose li::marker {
+  color: var(--color-ink-400);
+}
+
+.prose :not(pre) > code {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--color-night-800);
+  color: var(--color-fuchsia-300);
+  font-weight: 400;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
