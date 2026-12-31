@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo } from "react";
+import { useState, useDeferredValue, useEffect, useMemo } from "react";
 
 import CodeMirror, { type ViewUpdate } from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
@@ -6,6 +6,7 @@ import { Vim } from "@replit/codemirror-vim";
 
 import { useFiles } from "@/contexts";
 import { getCursor, isMarkdown } from "@/lib";
+import { useScrollSync } from "@/hooks";
 
 import { editorTheme } from "./editor-theme";
 import { markdownExtension } from "./markdown-extension";
@@ -26,6 +27,9 @@ const basicSetup = {
 };
 
 export function TextEditor() {
+  const [editorView, setEditorView] = useState<EditorView | null>(null);
+  const [preview, setPreview] = useState<HTMLDivElement | null>(null);
+
   const {
     activeFile,
     vimEnabled,
@@ -52,6 +56,8 @@ export function TextEditor() {
   function handleUpdate({ state, docChanged, selectionSet, focusChanged }: ViewUpdate) {
     if (docChanged || selectionSet || focusChanged) setCursor(getCursor(state));
   }
+
+  useScrollSync(editorView?.scrollDOM ?? null, preview);
 
   useEffect(() => {
     Vim.defineEx("write", "w", () => saveFile());
@@ -80,12 +86,13 @@ export function TextEditor() {
         theme={editorTheme}
         basicSetup={basicSetup}
         extensions={extensions}
+        onCreateEditor={setEditorView}
         onChange={updateContent}
         onUpdate={handleUpdate}
         className="h-full min-w-0 flex-1"
       />
 
-      {isMarkdownFile && <MarkdownPreview content={deferredContent} />}
+      {isMarkdownFile && <MarkdownPreview ref={setPreview} content={deferredContent} />}
     </div>
   );
 }

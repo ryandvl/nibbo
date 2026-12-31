@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { type Ref, memo } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -6,9 +6,17 @@ import rehypeHighlight from "rehype-highlight";
 import { AnchorTag } from "@/components/anchor-tag";
 import { remarkEmptyHeadings } from "@/lib";
 
-export const MarkdownPreview = memo(function MarkdownPreview({ content }: { content: string }) {
+interface IMarkdownPreviewProps {
+  content: string;
+  ref?: Ref<HTMLDivElement>;
+}
+
+export const MarkdownPreview = memo(function MarkdownPreview({
+  content,
+  ref,
+}: IMarkdownPreviewProps) {
   return (
-    <div className="relative min-w-0 flex-1 overflow-y-auto border-l border-white/5 p-6">
+    <div ref={ref} className="relative min-w-0 flex-1 overflow-y-auto border-l border-white/5 p-6">
       <article className="prose max-w-none prose-invert">
         <Markdown
           remarkPlugins={[remarkGfm, remarkEmptyHeadings]}
