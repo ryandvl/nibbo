@@ -1,10 +1,14 @@
-import { getVersion } from "@tauri-apps/api/app";
 import { useEffect, useState } from "react";
+
+import { getVersion } from "@tauri-apps/api/app";
+import { isTauri } from "@tauri-apps/api/core";
 
 export function WelcomeScreen({ onFinish }: { onFinish: () => void }) {
   const [version, setVersion] = useState("");
 
   useEffect(() => {
+    if (!isTauri()) return;
+
     getVersion().then(setVersion);
   }, []);
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { isTauri } from "@tauri-apps/api/core";
 
 import { confirmDiscard } from "@/lib";
 
@@ -12,6 +13,8 @@ export function useCloseGuard(hasUnsavedChanges: boolean) {
   }, [hasUnsavedChanges]);
 
   useEffect(() => {
+    if (!isTauri()) return;
+
     const appWindow = getCurrentWindow();
 
     const unlisten = appWindow.onCloseRequested(async (event) => {
