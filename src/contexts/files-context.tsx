@@ -3,9 +3,9 @@ import { type ReactNode, createContext, useContext, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
-import { getFilename, isDirty, fileFilters, confirmDiscard, showError } from "@/lib";
+import { getFilename, isDirty, fileFilters, confirmDiscard, showError, getViewMode } from "@/lib";
 import { useCloseGuard, useShortcuts } from "@/hooks";
-import { type TVimMode, type ICursor, type IOpenFile } from "@/types";
+import { type TVimMode, type ICursor, type IOpenFile, TViewMode } from "@/types";
 
 interface IFilesContext {
   files: IOpenFile[];
@@ -13,6 +13,7 @@ interface IFilesContext {
   cursor: ICursor;
   vimEnabled: boolean;
   vimMode: TVimMode;
+  viewMode: TViewMode;
   selectFile: (id: string) => void;
   newFile: () => void;
   openFile: () => Promise<void>;
@@ -23,6 +24,7 @@ interface IFilesContext {
   setCursor: (cursor: ICursor) => void;
   toggleVim: () => void;
   setVimMode: (mode: TVimMode) => void;
+  setViewMode: (mode: TViewMode) => void;
 }
 
 const FilesContext = createContext<IFilesContext | null>(null);
@@ -35,6 +37,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     () => localStorage.getItem("vim") === "true",
   );
   const [vimMode, setVimMode] = useState<TVimMode>("normal");
+  const [viewMode, setViewMode] = useState<TViewMode>(getViewMode);
 
   const activeFile = files.find((file) => file.id === activeId);
 
@@ -183,6 +186,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         cursor,
         vimEnabled,
         vimMode,
+        viewMode,
         selectFile: setActiveId,
         newFile,
         openFile,
@@ -193,6 +197,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
         setCursor,
         toggleVim,
         setVimMode,
+        setViewMode,
       }}
     >
       {children}

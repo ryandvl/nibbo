@@ -3,6 +3,7 @@ import { useState, useDeferredValue, useEffect, useMemo } from "react";
 import CodeMirror, { type ViewUpdate } from "@uiw/react-codemirror";
 import { EditorView } from "@codemirror/view";
 import { Vim } from "@replit/codemirror-vim";
+import { twMerge } from "tailwind-merge";
 
 import { useFiles } from "@/contexts";
 import { getCursor, isMarkdown } from "@/lib";
@@ -33,6 +34,7 @@ export function TextEditor() {
   const {
     activeFile,
     vimEnabled,
+    viewMode,
     updateContent,
     newFile,
     setCursor,
@@ -44,6 +46,7 @@ export function TextEditor() {
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
   const isMarkdownFile = activeFile !== undefined && isMarkdown(activeFile);
+  const view = isMarkdownFile ? viewMode : "editor";
   const extensions = useMemo(
     () => [
       vimEnabled ? createVimExtension(setVimMode) : [],
@@ -89,10 +92,14 @@ export function TextEditor() {
         onCreateEditor={setEditorView}
         onChange={updateContent}
         onUpdate={handleUpdate}
-        className="h-full min-w-0 flex-1"
+        className={twMerge(
+          "h-full min-w-0 flex-1",
+          view === "split" && "border-r border-overlay/5",
+          view === "preview" && "hidden",
+        )}
       />
 
-      {isMarkdownFile && <MarkdownPreview ref={setPreview} content={deferredContent} />}
+      {view !== "editor" && <MarkdownPreview ref={setPreview} content={deferredContent} />}
     </div>
   );
 }

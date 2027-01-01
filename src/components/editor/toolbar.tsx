@@ -1,14 +1,23 @@
 import { FilePlusIcon, FolderOpenIcon, KeyboardIcon, SaveIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
+import { useFiles } from "@/contexts";
+import { isMarkdown } from "@/lib";
+import { type TViewMode } from "@/types";
+
 import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
 import { ThemeSwitcher } from "./theme-switcher";
-
-import { useFiles } from "@/contexts";
+import { ViewSwitcher } from "./view-switcher";
 
 export function Toolbar() {
-  const { activeFile, vimEnabled, openFile, saveAs, saveFile, toggleVim } = useFiles();
+  const { activeFile, vimEnabled, viewMode, openFile, saveAs, saveFile, toggleVim, setViewMode } =
+    useFiles();
+
+  function handleOnChangeViewMode(newViewMode: TViewMode) {
+    localStorage.setItem("view-mode", newViewMode);
+    setViewMode(newViewMode);
+  }
 
   return (
     <>
@@ -29,20 +38,27 @@ export function Toolbar() {
         )}
       </div>
 
-      <button
-        type="button"
-        aria-pressed={vimEnabled}
-        onClick={toggleVim}
-        onMouseDown={(event) => event.preventDefault()}
-        className={twMerge(
-          "ml-auto flex h-9 items-center gap-2 rounded-lg bg-muted/5 px-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-overlay/10",
-          vimEnabled && "bg-ink-400/16 text-ink-400 hover:bg-ink-400/25",
+      <div className="ml-auto flex items-center gap-2">
+        {activeFile && isMarkdown(activeFile) && (
+          <ViewSwitcher value={viewMode} onChange={handleOnChangeViewMode} />
         )}
-      >
-        <KeyboardIcon size={18} aria-hidden="true" />
-        Vim
-      </button>
-      <ThemeSwitcher />
+
+        <button
+          type="button"
+          aria-pressed={vimEnabled}
+          onClick={toggleVim}
+          onMouseDown={(event) => event.preventDefault()}
+          className={twMerge(
+            "flex h-9 items-center gap-2 rounded-lg bg-muted/5 px-3 text-sm font-medium text-muted transition-colors duration-200 hover:bg-overlay/10",
+            vimEnabled && "bg-ink-400/16 text-ink-400 hover:bg-ink-400/25",
+          )}
+        >
+          <KeyboardIcon size={18} aria-hidden="true" />
+          Vim
+        </button>
+
+        <ThemeSwitcher />
+      </div>
 
       <Separator orientation="vertical" className="mx-3" />
     </>

@@ -4,8 +4,8 @@ import { CheckIcon, PaletteIcon, XIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
 import { type TTheme, applyTheme, getTheme, themes } from "@/lib";
-import { Separator } from "../separator";
 import { useShortcuts } from "@/hooks";
+import { Separator } from "../separator";
 
 const arrowSteps = new Map([
   ["ArrowDown", 1],
@@ -57,7 +57,7 @@ export function ThemeSwitcher() {
         title="Select theme (Ctrl+Shift+T)"
         onClick={openDialog}
         onMouseDown={(event) => event.preventDefault()}
-        className="ml-2 grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10"
+        className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10"
       >
         <PaletteIcon size={18} aria-hidden="true" />
       </button>
