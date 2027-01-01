@@ -60,6 +60,14 @@ export function TextEditor() {
     if (docChanged || selectionSet || focusChanged) setCursor(getCursor(state));
   }
 
+  useEffect(() => {
+    // Keeps focus on the view switcher while using its arrow keys
+    if (document.activeElement?.closest("[role=radiogroup]")) return;
+
+    if (view === "preview") preview?.focus();
+    else editorView?.focus();
+  }, [view, preview, editorView]);
+
   useScrollSync(editorView?.scrollDOM ?? null, preview);
 
   useEffect(() => {

@@ -72,7 +72,7 @@ export function ViewSwitcher({ value, onChange }: IViewSwitcherProps) {
             role="radio"
             aria-checked={active}
             aria-label={label}
-            title={label}
+            title={`${label} (Ctrl+Shift+M)`}
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(mode)}
             onMouseDown={(event) => event.preventDefault()}

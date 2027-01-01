@@ -3,9 +3,17 @@ import { type ReactNode, createContext, useContext, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
-import { getFilename, isDirty, fileFilters, confirmDiscard, showError, getViewMode } from "@/lib";
+import {
+  getFilename,
+  isDirty,
+  fileFilters,
+  confirmDiscard,
+  showError,
+  getViewMode,
+  isMarkdown,
+} from "@/lib";
 import { useCloseGuard, useShortcuts } from "@/hooks";
-import { type TVimMode, type ICursor, type IOpenFile, TViewMode } from "@/types";
+import { type TVimMode, type ICursor, type IOpenFile, type TViewMode, viewModes } from "@/types";
 
 interface IFilesContext {
   files: IOpenFile[];
@@ -37,7 +45,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     () => localStorage.getItem("vim") === "true",
   );
   const [vimMode, setVimMode] = useState<TVimMode>("normal");
-  const [viewMode, setViewMode] = useState<TViewMode>(getViewMode);
+  const [viewMode, setViewModeState] = useState<TViewMode>(getViewMode);
 
   const activeFile = files.find((file) => file.id === activeId);
 
@@ -52,6 +60,8 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     ]);
 
     setActiveId(id);
+
+    if (viewMode === "preview") setViewMode("split");
   }
 
   async function openFile() {
@@ -167,6 +177,20 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     setVimEnabled(!vimEnabled);
   }
 
+  function setViewMode(mode: TViewMode) {
+    localStorage.setItem("view-mode", mode);
+
+    setViewModeState(mode);
+  }
+
+  function nextViewMode() {
+    if (!activeFile || !isMarkdown(activeFile)) return;
+
+    const nextIndex = (viewModes.indexOf(viewMode) + 1) % viewModes.length;
+
+    setViewMode(viewModes[nextIndex]);
+  }
+
   const shortcuts = new Map([
     ["ctrl+shift+s", saveAs],
     ["ctrl+s", saveFile],
@@ -175,6 +199,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
     ["ctrl+w", closeFile],
     ["ctrl+shift+tab", () => selectRelative(-1)],
     ["ctrl+tab", () => selectRelative(1)],
+    ["ctrl+shift+m", nextViewMode],
   ]);
   useShortcuts(shortcuts);
 

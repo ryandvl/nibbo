@@ -13,7 +13,7 @@ export function useShortcuts(shortcuts: Map<string, () => void>) {
       event.preventDefault();
       event.stopPropagation();
 
-      action();
+      if (!event.repeat) action();
     }
 
     window.addEventListener("keydown", handleKeyDown, true);

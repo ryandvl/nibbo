@@ -3,7 +3,6 @@ import { twMerge } from "tailwind-merge";
 
 import { useFiles } from "@/contexts";
 import { isMarkdown } from "@/lib";
-import { type TViewMode } from "@/types";
 
 import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
@@ -13,11 +12,6 @@ import { ViewSwitcher } from "./view-switcher";
 export function Toolbar() {
   const { activeFile, vimEnabled, viewMode, openFile, saveAs, saveFile, toggleVim, setViewMode } =
     useFiles();
-
-  function handleOnChangeViewMode(newViewMode: TViewMode) {
-    localStorage.setItem("view-mode", newViewMode);
-    setViewMode(newViewMode);
-  }
 
   return (
     <>
@@ -40,7 +34,7 @@ export function Toolbar() {
 
       <div className="ml-auto flex items-center gap-2">
         {activeFile && isMarkdown(activeFile) && (
-          <ViewSwitcher value={viewMode} onChange={handleOnChangeViewMode} />
+          <ViewSwitcher value={viewMode} onChange={setViewMode} />
         )}
 
         <button
