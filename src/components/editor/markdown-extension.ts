@@ -4,9 +4,14 @@ import { languages } from "@codemirror/language-data";
 
 import { tags } from "@lezer/highlight";
 
+const heading = { color: "var(--color-ink-400)", fontWeight: "bold" };
+
 const highlightStyle = HighlightStyle.define([
   // markdown
-  { tag: tags.heading, color: "var(--color-ink-400)", fontWeight: "bold" },
+  { tag: tags.heading1, ...heading, fontSize: "1.75em" },
+  { tag: tags.heading2, ...heading, fontSize: "1.5em" },
+  { tag: tags.heading3, ...heading, fontSize: "1.25em" },
+  { tag: tags.heading, ...heading },
   { tag: tags.strong, color: "var(--color-zinc-50)", fontWeight: "bold" },
   { tag: tags.emphasis, fontStyle: "italic" },
   { tag: tags.strikethrough, textDecoration: "line-through" },
