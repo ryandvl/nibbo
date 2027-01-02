@@ -2,7 +2,7 @@ import { FolderOpenIcon, PlusIcon } from "lucide-react";
 
 import { useFiles } from "@/contexts";
 
-import { Kbd } from "../kbd";
+import { Kbd } from "@/components/kbd";
 
 export function EmptyEditor() {
   const { newFile, openFile } = useFiles();

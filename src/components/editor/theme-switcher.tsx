@@ -7,8 +7,8 @@ import { type TTheme, applyTheme, closeDialog, getTheme, themes } from "@/lib";
 import { useShortcuts } from "@/hooks";
 import { useTheme } from "@/contexts";
 
-import { Separator } from "../separator";
-import { Dialog } from "../dialog";
+import { Separator } from "@/components/separator";
+import { Dialog } from "@/components/dialog";
 
 const arrowSteps = new Map([
   ["ArrowDown", 1],

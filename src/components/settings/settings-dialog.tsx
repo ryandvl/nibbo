@@ -17,8 +17,8 @@ import { useShortcuts } from "@/hooks";
 import { type TTheme, closeDialog, themes } from "@/lib";
 
 import { SettingsRow } from "./settings-row";
-import { Dialog } from "../dialog";
-import { Kbd } from "../kbd";
+import { Dialog } from "@/components/dialog";
+import { Kbd } from "@/components/kbd";
 
 type TCategory = "editor" | "theme";
 
