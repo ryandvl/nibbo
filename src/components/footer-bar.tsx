@@ -16,28 +16,37 @@ const modeColors: Record<TVimMode, string> = {
 export function FooterBar() {
   const { activeFile, cursor, vimEnabled, vimMode } = useFiles();
 
-  if (!activeFile) return;
-
   return (
-    <footer className="flex h-8 w-full items-center gap-4 border-t border-overlay/5 bg-night-900 px-6 text-sm text-zinc-400">
-      {vimEnabled && (
-        <span
-          className={twMerge(
-            "rounded px-2 py-0.5 font-mono font-bold tracking-[0.06em] text-white uppercase",
-            modeColors[vimMode],
-          )}
-        >
-          {vimMode}
-        </span>
+    <footer
+      className={twMerge(
+        "h-0 shrink-0 overflow-hidden transition-[height] duration-200 ease-out motion-reduce:transition-none",
+        activeFile && "h-8",
       )}
-      <span>{activeFile.name}</span>
+    >
+      <div className="flex h-8 items-center gap-4 border-t border-overlay/5 bg-night-900 px-6 text-sm text-zinc-400">
+        {activeFile && (
+          <>
+            {vimEnabled && (
+              <span
+                className={twMerge(
+                  "rounded px-2 py-0.5 font-mono font-bold tracking-[0.06em] text-white uppercase",
+                  modeColors[vimMode],
+                )}
+              >
+                {vimMode}
+              </span>
+            )}
+            <span>{activeFile.name}</span>
 
-      <div className="flex-1" />
+            <div className="flex-1" />
 
-      <span>
-        Ln {padNumber(cursor.line)}, Col {padNumber(cursor.column)}
-      </span>
-      <span>{padNumber(countWords(activeFile.content))} words</span>
+            <span>
+              Ln {padNumber(cursor.line)}, Col {padNumber(cursor.column)}
+            </span>
+            <span>{padNumber(countWords(activeFile.content))} words</span>
+          </>
+        )}
+      </div>
     </footer>
   );
 }
