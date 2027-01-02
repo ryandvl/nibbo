@@ -7,6 +7,7 @@ import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
 import { ThemeSwitcher } from "./theme-switcher";
 import { ViewSwitcher } from "./view-switcher";
+import { SettingsDialog } from "../settings/settings-dialog";
 
 export function Toolbar() {
   const { activeFile, vimEnabled, viewMode, openFile, saveAs, saveFile, toggleVim, setViewMode } =
@@ -48,6 +49,7 @@ export function Toolbar() {
           Vim
         </button>
 
+        <SettingsDialog />
         <ThemeSwitcher />
       </div>
 
