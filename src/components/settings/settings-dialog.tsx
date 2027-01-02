@@ -18,6 +18,7 @@ import { type TTheme, closeDialog, themes } from "@/lib";
 
 import { SettingsRow } from "./settings-row";
 import { Dialog } from "../dialog";
+import { Kbd } from "../kbd";
 
 type TCategory = "editor" | "theme";
 
@@ -211,12 +212,7 @@ export function SettingsDialog() {
             {hints.map(({ keys, label }) => (
               <span key={label} className="flex items-center gap-1">
                 {keys.map((key) => (
-                  <kbd
-                    key={key}
-                    className="min-w-5 rounded border border-night-700 px-1 text-center font-mono text-zinc-300"
-                  >
-                    {key}
-                  </kbd>
+                  <Kbd key={key}>{key}</Kbd>
                 ))}
                 {label}
               </span>

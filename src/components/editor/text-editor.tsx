@@ -13,6 +13,7 @@ import { editorTheme } from "./editor-theme";
 import { markdownExtension } from "./markdown-extension";
 import { MarkdownPreview } from "./markdown-preview";
 import { createVimExtension } from "./vim-extension";
+import { EmptyEditor } from "./empty-editor";
 
 const baseExtensions = [
   EditorView.lineWrapping,
@@ -37,7 +38,6 @@ export function TextEditor() {
     vimEnabled,
     viewMode,
     updateContent,
-    newFile,
     setCursor,
     saveFile,
     closeFile,
@@ -71,18 +71,7 @@ export function TextEditor() {
     Vim.defineEx("quit", "q", () => closeFile());
   });
 
-  if (!activeFile)
-    return (
-      <div
-        onDoubleClick={newFile}
-        className="flex size-full flex-col items-center justify-center gap-2 text-center select-none"
-      >
-        <span className="text-lg text-zinc-300">No file open</span>
-        <span className="text-sm text-zinc-500">
-          Open a file or double-click to create a new one
-        </span>
-      </div>
-    );
+  if (!activeFile) return <EmptyEditor />;
 
   return (
     <div key={activeFile.id} className="flex h-full">
