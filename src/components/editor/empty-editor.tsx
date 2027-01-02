@@ -15,7 +15,7 @@ export function EmptyEditor() {
   return (
     <div
       onDoubleClick={newFile}
-      className="flex size-full flex-col items-center justify-center gap-5 p-6 select-none"
+      className="flex size-full flex-col items-center justify-center gap-5 p-6 transition-opacity duration-120 ease-out select-none motion-reduce:transition-none starting:opacity-0"
     >
       <h1 className="text-lg font-semibold text-heading">No file open</h1>
 

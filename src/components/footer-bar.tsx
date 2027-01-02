@@ -19,8 +19,8 @@ export function FooterBar() {
   return (
     <footer
       className={twMerge(
-        "h-0 shrink-0 overflow-hidden transition-[height] duration-200 ease-out motion-reduce:transition-none",
-        activeFile && "h-8",
+        "h-0 shrink-0 overflow-hidden transition-[height] duration-150 ease-out motion-reduce:transition-none",
+        activeFile && "h-8 duration-200",
       )}
     >
       <div className="flex h-8 items-center gap-4 border-t border-overlay/5 bg-night-900 px-6 text-sm text-zinc-400">

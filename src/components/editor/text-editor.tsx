@@ -74,25 +74,27 @@ export function TextEditor() {
   if (!activeFile) return <EmptyEditor />;
 
   return (
-    <div key={activeFile.id} className="flex h-full">
-      <CodeMirror
-        autoFocus
-        value={activeFile.content}
-        height="100%"
-        theme={editorTheme}
-        basicSetup={basicSetup}
-        extensions={extensions}
-        onCreateEditor={setEditorView}
-        onChange={updateContent}
-        onUpdate={handleUpdate}
-        className={twMerge(
-          "h-full min-w-0 flex-1",
-          view === "split" && "border-r border-overlay/5",
-          view === "preview" && "hidden",
-        )}
-      />
+    <div className="h-full transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none starting:translate-y-1.5 starting:opacity-0">
+      <div key={activeFile.id} className="flex h-full">
+        <CodeMirror
+          autoFocus
+          value={activeFile.content}
+          height="100%"
+          theme={editorTheme}
+          basicSetup={basicSetup}
+          extensions={extensions}
+          onCreateEditor={setEditorView}
+          onChange={updateContent}
+          onUpdate={handleUpdate}
+          className={twMerge(
+            "h-full min-w-0 flex-1",
+            view === "split" && "border-r border-overlay/5",
+            view === "preview" && "hidden",
+          )}
+        />
 
-      {view !== "editor" && <MarkdownPreview ref={setPreview} content={deferredContent} />}
+        {view !== "editor" && <MarkdownPreview ref={setPreview} content={deferredContent} />}
+      </div>
     </div>
   );
 }
