@@ -2,7 +2,6 @@ import { FilePlusIcon, FolderOpenIcon, KeyboardIcon, SaveIcon } from "lucide-rea
 import { twMerge } from "tailwind-merge";
 
 import { useFiles } from "@/contexts";
-import { isMarkdown } from "@/lib";
 
 import { Separator } from "@/components/separator";
 import { ToolbarButton } from "./toolbar-button";
@@ -33,9 +32,7 @@ export function Toolbar() {
       </div>
 
       <div className="ml-auto flex items-center gap-2">
-        {activeFile && isMarkdown(activeFile) && (
-          <ViewSwitcher value={viewMode} onChange={setViewMode} />
-        )}
+        {activeFile && <ViewSwitcher value={viewMode} onChange={setViewMode} />}
 
         <button
           type="button"

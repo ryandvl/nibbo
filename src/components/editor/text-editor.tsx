@@ -6,7 +6,7 @@ import { Vim } from "@replit/codemirror-vim";
 import { twMerge } from "tailwind-merge";
 
 import { useFiles } from "@/contexts";
-import { getCursor, isMarkdown } from "@/lib";
+import { getCursor } from "@/lib";
 import { useScrollSync } from "@/hooks";
 
 import { editorTheme } from "./editor-theme";
@@ -17,6 +17,7 @@ import { createVimExtension } from "./vim-extension";
 const baseExtensions = [
   EditorView.lineWrapping,
   EditorView.contentAttributes.of({ "aria-label": "Text editor" }),
+  markdownExtension,
 ];
 
 const basicSetup = {
@@ -45,15 +46,10 @@ export function TextEditor() {
 
   const deferredContent = useDeferredValue(activeFile?.content ?? "");
 
-  const isMarkdownFile = activeFile !== undefined && isMarkdown(activeFile);
-  const view = isMarkdownFile ? viewMode : "editor";
+  const view = activeFile ? viewMode : "editor";
   const extensions = useMemo(
-    () => [
-      vimEnabled ? createVimExtension(setVimMode) : [],
-      baseExtensions,
-      isMarkdownFile ? markdownExtension : [],
-    ],
-    [vimEnabled, isMarkdownFile, setVimMode],
+    () => [vimEnabled ? createVimExtension(setVimMode) : [], baseExtensions],
+    [vimEnabled, setVimMode],
   );
 
   function handleUpdate({ state, docChanged, selectionSet, focusChanged }: ViewUpdate) {

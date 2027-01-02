@@ -1,6 +1,6 @@
 {
   "name": "nibbo",
-  "description": "A lightweight notepad built with Tauri + React",
+  "description": "A lightweight Markdown editor built with Tauri + React",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
@@ -20,7 +20,7 @@
     "tauri",
     "react",
     "typescript",
-    "notepad",
+    "markdown",
     "text-editor",
     "desktop-app"
   ],

@@ -3,7 +3,7 @@
 > [!WARNING]
 > This project is currently under development.
 
-A lightweight notepad for your desktop. Open, write and save your notes, fast and simple!
+A lightweight Markdown editor for your desktop. Open, write and save your notes, fast and simple!
 
 [![Version](https://img.shields.io/badge/version-0.1.0-blue.svg)](https://shields.io)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -23,7 +23,7 @@ A lightweight notepad for your desktop. Open, write and save your notes, fast an
 
 ## ❓ About
 
-**Nibbo** is a lightweight desktop notepad built with Tauri + React. The name comes from *nib*, the metal tip of a fountain pen.
+**Nibbo** is a lightweight desktop Markdown editor built with Tauri + React. The name comes from *nib*, the metal tip of a fountain pen.
 
 ---
 

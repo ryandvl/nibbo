@@ -3,15 +3,7 @@ import { type ReactNode, createContext, useContext, useState } from "react";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
 
-import {
-  getFilename,
-  isDirty,
-  fileFilters,
-  confirmDiscard,
-  showError,
-  getViewMode,
-  isMarkdown,
-} from "@/lib";
+import { getFilename, isDirty, fileFilters, confirmDiscard, showError, getViewMode } from "@/lib";
 import { useCloseGuard, useShortcuts } from "@/hooks";
 import { type TVimMode, type ICursor, type IOpenFile, type TViewMode, viewModes } from "@/types";
 
@@ -184,7 +176,7 @@ export function FilesProvider({ children }: { children: ReactNode }) {
   }
 
   function nextViewMode() {
-    if (!activeFile || !isMarkdown(activeFile)) return;
+    if (!activeFile) return;
 
     const nextIndex = (viewModes.indexOf(viewMode) + 1) % viewModes.length;
 

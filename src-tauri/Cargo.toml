@@ -1,7 +1,7 @@
 [package]
 name = "nibbo"
 version = "0.1.0"
-description = "A lightweight notepad built with Tauri + React"
+description = "A lightweight Markdown editor built with Tauri + React"
 authors = ["Ryan Silva https://github.com/ryandvl"]
 
 edition = "2024"
