@@ -8,3 +8,10 @@ export function getKeyCombo(event: KeyboardEvent): string {
     .filter(Boolean)
     .join("+");
 }
+
+export const verticalSteps = new Map([
+  ["ArrowDown", 1],
+  ["ArrowUp", -1],
+  ["j", 1],
+  ["k", -1],
+]);

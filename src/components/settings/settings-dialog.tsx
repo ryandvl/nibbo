@@ -14,11 +14,12 @@ import { twMerge } from "tailwind-merge";
 
 import { useFiles, useTheme } from "@/contexts";
 import { useShortcuts } from "@/hooks";
-import { type TTheme, closeDialog, themes } from "@/lib";
+import { type TTheme, closeDialog, themes, verticalSteps } from "@/lib";
 
 import { SettingsRow } from "./settings-row";
 import { Dialog } from "@/components/dialog";
 import { Kbd } from "@/components/kbd";
+import { IconButton } from "@/components/icon-button";
 
 type TCategory = "editor" | "theme";
 
@@ -41,13 +42,6 @@ const hints = [
   { keys: ["Space", "Enter"], label: "Change" },
   { keys: ["Esc"], label: "Close" },
 ];
-
-const arrowSteps = new Map([
-  ["ArrowDown", 1],
-  ["ArrowUp", -1],
-  ["j", 1],
-  ["k", -1],
-]);
 
 export function SettingsDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -93,7 +87,7 @@ export function SettingsDialog() {
       return;
     }
 
-    const step = arrowSteps.get(key);
+    const step = verticalSteps.get(key);
     if (!step) return;
 
     event.preventDefault();
@@ -116,16 +110,13 @@ export function SettingsDialog() {
 
   return (
     <>
-      <button
-        type="button"
-        aria-label="Settings"
+      <IconButton
+        label="Settings"
+        icon={SettingsIcon}
         title="Settings (Ctrl+,)"
         onClick={openDialog}
         onMouseDown={(event) => event.preventDefault()}
-        className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10"
-      >
-        <SettingsIcon size={18} aria-hidden="true" />
-      </button>
+      />
 
       <Dialog
         ref={dialogRef}
@@ -137,15 +128,12 @@ export function SettingsDialog() {
           <div className="flex items-center justify-between py-2 pr-2 pl-5">
             <span className="text-base font-semibold text-heading">Settings</span>
 
-            <button
-              type="button"
-              aria-label="Close settings"
+            <IconButton
+              label="Close settings"
+              icon={XIcon}
               title="Close (Esc)"
               onClick={() => closeDialog(dialogRef.current)}
-              className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10 hover:text-heading"
-            >
-              <XIcon size={18} aria-hidden="true" />
-            </button>
+            />
           </div>
 
           <div className="flex min-h-0 flex-1 border-y border-night-700">

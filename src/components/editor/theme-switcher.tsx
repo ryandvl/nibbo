@@ -3,19 +3,13 @@ import { type KeyboardEvent, useRef } from "react";
 import { CheckIcon, XIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-import { type TTheme, applyTheme, closeDialog, getTheme, themes } from "@/lib";
+import { type TTheme, applyTheme, closeDialog, getTheme, themes, verticalSteps } from "@/lib";
 import { useShortcuts } from "@/hooks";
 import { useTheme } from "@/contexts";
 
 import { Separator } from "@/components/separator";
 import { Dialog } from "@/components/dialog";
-
-const arrowSteps = new Map([
-  ["ArrowDown", 1],
-  ["ArrowUp", -1],
-  ["j", 1],
-  ["k", -1],
-]);
+import { IconButton } from "@/components/icon-button";
 
 export function ThemeSwitcher() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -32,7 +26,7 @@ export function ThemeSwitcher() {
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
-    const step = arrowSteps.get(event.key);
+    const step = verticalSteps.get(event.key);
     if (!step) return;
 
     event.preventDefault();
@@ -58,14 +52,12 @@ export function ThemeSwitcher() {
         <div className="flex items-center justify-between pl-3">
           <span className="text-base font-semibold text-heading">Select theme</span>
 
-          <button
-            type="button"
-            aria-label="Close theme menu"
+          <IconButton
+            label="Close theme menu"
+            icon={XIcon}
+            title="Close (Esc)"
             onClick={() => closeDialog(dialogRef.current)}
-            className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10 hover:text-heading"
-          >
-            <XIcon size={18} aria-hidden="true" />
-          </button>
+          />
         </div>
 
         <Separator className="-mx-2 my-1 w-auto bg-overlay/10" />
