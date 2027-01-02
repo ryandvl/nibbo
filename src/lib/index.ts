@@ -1,3 +1,4 @@
+export * from "./dialog.ts";
 export * from "./file.ts";
 export * from "./keyboard.ts";
 export * from "./markdown.ts";

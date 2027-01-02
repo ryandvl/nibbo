@@ -14,9 +14,10 @@ import { twMerge } from "tailwind-merge";
 
 import { useFiles, useTheme } from "@/contexts";
 import { useShortcuts } from "@/hooks";
-import { type TTheme, themes } from "@/lib";
+import { type TTheme, closeDialog, themes } from "@/lib";
 
 import { SettingsRow } from "./settings-row";
+import { Dialog } from "../dialog";
 
 type TCategory = "editor" | "theme";
 
@@ -65,10 +66,6 @@ export function SettingsDialog() {
   function openDialog() {
     dialogRef.current?.showModal();
     getRows()[0]?.focus();
-  }
-
-  function closeDialog() {
-    dialogRef.current?.close();
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
@@ -129,12 +126,11 @@ export function SettingsDialog() {
         <SettingsIcon size={18} aria-hidden="true" />
       </button>
 
-      <dialog
+      <Dialog
         ref={dialogRef}
         aria-label="Settings"
         onKeyDown={handleKeyDown}
-        onClick={(event) => event.target === event.currentTarget && closeDialog()}
-        className="m-auto h-110 max-h-[calc(100%-32px)] w-160 max-w-[calc(100%-32px)] overflow-hidden rounded-xl border border-night-700 bg-night-900 text-sm text-zinc-300 backdrop:bg-black/20"
+        className="h-110 w-160"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between py-2 pr-2 pl-5">
@@ -144,7 +140,7 @@ export function SettingsDialog() {
               type="button"
               aria-label="Close settings"
               title="Close (Esc)"
-              onClick={closeDialog}
+              onClick={() => closeDialog(dialogRef.current)}
               className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10 hover:text-heading"
             >
               <XIcon size={18} aria-hidden="true" />
@@ -227,7 +223,7 @@ export function SettingsDialog() {
             ))}
           </div>
         </div>
-      </dialog>
+      </Dialog>
     </>
   );
 }

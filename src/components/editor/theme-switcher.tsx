@@ -3,11 +3,12 @@ import { type KeyboardEvent, useRef } from "react";
 import { CheckIcon, XIcon } from "lucide-react";
 import { twMerge } from "tailwind-merge";
 
-import { type TTheme, applyTheme, getTheme, themes } from "@/lib";
+import { type TTheme, applyTheme, closeDialog, getTheme, themes } from "@/lib";
 import { useShortcuts } from "@/hooks";
 import { useTheme } from "@/contexts";
 
 import { Separator } from "../separator";
+import { Dialog } from "../dialog";
 
 const arrowSteps = new Map([
   ["ArrowDown", 1],
@@ -22,16 +23,12 @@ export function ThemeSwitcher() {
 
   function handleSelect(newTheme: TTheme) {
     selectTheme(newTheme);
-    closeDialog();
+    closeDialog(dialogRef.current);
   }
 
   function openDialog() {
     dialogRef.current?.showModal();
     dialogRef.current?.querySelector<HTMLElement>("[aria-pressed=true]")?.focus();
-  }
-
-  function closeDialog() {
-    dialogRef.current?.close();
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
@@ -50,13 +47,12 @@ export function ThemeSwitcher() {
   useShortcuts(new Map([["ctrl+shift+t", openDialog]]));
 
   return (
-    <dialog
+    <Dialog
       ref={dialogRef}
       aria-label="Select theme"
       onClose={() => applyTheme(getTheme())}
       onKeyDown={handleKeyDown}
-      onClick={(event) => event.target === event.currentTarget && closeDialog()}
-      className="m-auto w-80 rounded-xl border border-night-700 bg-night-900 text-sm text-zinc-300 shadow-lg backdrop:bg-black/20"
+      className="w-80"
     >
       <div className="flex flex-col gap-1 p-2">
         <div className="flex items-center justify-between pl-3">
@@ -65,7 +61,7 @@ export function ThemeSwitcher() {
           <button
             type="button"
             aria-label="Close theme menu"
-            onClick={closeDialog}
+            onClick={() => closeDialog(dialogRef.current)}
             className="grid size-9 place-items-center rounded-lg text-muted transition-colors duration-200 hover:bg-overlay/10 hover:text-heading"
           >
             <XIcon size={18} aria-hidden="true" />
@@ -92,6 +88,6 @@ export function ThemeSwitcher() {
           </button>
         ))}
       </div>
-    </dialog>
+    </Dialog>
   );
 }
